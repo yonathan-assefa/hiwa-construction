@@ -143,17 +143,46 @@ for(let m=0;m<5;m++)R(N(mix(C(4),0,.2)),a-8+m*4,g-2-rnd(m+k)*2,2,3)}
 x.save();x.translate(W*.6,g);x.scale(1.6,1.6);x.translate(-W*.6,-g);
 const P2=works.filter(w=>w.status=='In progress').slice(0,8),J=(P2.length?P2:[{title:'our next project',category:'Building'}]).map((w,q)=>[w.title,[34,48,56,40,46][q%5],[11,4,3,8,4][q%5],[0xf1e3cf,0xf4f6f8,0xc9ced8,0xe7c995,0xefb9a0][q%5],w.category=='Epoxy flooring']);
 let e=t,j=0;const dur=q=>J[q][2]*1.6+9;e%=J.reduce((m,_,q)=>m+dur(q),0);while(e>=dur(j)){e-=dur(j);j++}
-const[name,w,fl,col,epoxy]=J[j],tx=(W*.6|0)-w/2|0,build=fl*1.6,n=Math.min(fl,e/1.6|0),top=g-n*7;
-const msg=(e<build?'We’re raising '+name+'.':e<build+4?(epoxy?'Now the epoxy floors and roof at ':'Now we waterproof the roof at ')+name+'.':'Done! '+name+' stays dry.')+'';
-const key=name+(e<build?'a':e<build+4?'b':'c');if(key!==last2){last2=key;if(t>hold)say(msg,4)}
-for(let f=0;f<n;f++){const y=g-(f+1)*7;R(N(col),tx,y,w,7);R(N(mix(col,0,.2)),tx+w-4,y,4,7);for(let q=3;q<w-6;q+=7)R(night>.3&&rnd(f*9+q)>.4?'#ffd97a':N(0x5f9fd8),tx+q,y+2,4,4)}
-if(e<build){const p=e%1.6/1.6,bx=tx+w/2-6,x0=tx+w+10,a1=x0+(bx-x0)*Math.min(1,p*2),b1=g-fl*7-14+(top-7-(g-fl*7-14))*Math.max(0,p*2-1),cr=g-fl*7-22;
-R(N(0xf2a900),x0+5,cr,3,g-cr);R(N(0xf2a900),tx-4,cr,w+24,2);R(N(0xd9483b),x0+10,cr+2,7,5);R(N(0x333a4d),a1+6,cr,1,b1-cr);R(N(0xff7a3d),a1,b1,13,6)}
-else{R('#1678e0',tx-1,top-2,Math.min(1,(e-build)/4)*(w+2),2);
-if(j==2){for(let q=0;q<w-10;q+=14)for(let y=0;y<6;y++)R(N(0x8b93a8),tx+q,top-8+y,y*2+2,1);R(N(0xb0603f),tx+w-8,top-18,5,16)}
-if(j==1||j==2)R('#e8fbff',tx+(t*30)%w,g-2,6,1)}
-for(const q of[6,w-12]){const m=tx+q+(e<build?Math.sin(t+q)*4:0);R('#ffc21a',m,top-9,4,2);R('#c58a62',m,top-7,4,3);R('#ff7a1a',m,top-4,4,4)}
-x.restore();for(let q=W*.6-60;q<W*.6+75;q+=8){R('#ffc21a',q,g-6,7,4);R('#222',q+2,g-6,2,4);R('#667',q+1,g-2,1,3)}
+const[name,w,fl,col,epoxy]=J[j],tx=(W*.6|0)-w/2|0,build=fl*1.6,e0=e-2,n=Math.max(0,Math.min(fl,e0/1.6|0)),top=g-n*7;
+const stage=e0<0?0:e0<build?1:e0<build+4?2:3,f2=Math.max(0,Math.min(1,(e0-build)/3.6));
+const msg=['Laying the foundation for '+name+'.','We’re raising '+name+'.',(epoxy?'Now the epoxy floors at ':'Now we waterproof the roof at ')+name+'.','Done! '+name+' is ready. 🎉'][stage];
+const key=name+stage;if(key!==last2){last2=key;if(t>hold)say(msg,4)}
+const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+// a worker: helmet, face, hi-vis vest and moving legs; (a,b) is where the feet stand
+const man=(a,b,pose,d=1,k=0)=>{a|=0;b|=0;const s=(t*6+k|0)%2,jump=pose=='cheer'?Math.abs(Math.sin(t*6+k))*4|0:0;b-=jump;
+const step=pose=='walk'||pose=='carry'?s:0;R('#26324d',a+1-step,b-3,1,3);R('#26324d',a+3+step,b-3,1,3);
+R('#ff7a1a',a+1,b-7,3,4);R('#fff3c4',a+1,b-5,3,1);R('#a66d47',a+1,b-9,3,2);R('#111',d>0?a+3:a+1,b-9,1,1);R('#ffc21a',a+1,b-11,3,2);R('#ffc21a',a,b-10,5,1);
+if(pose=='cheer'){R('#a66d47',a,b-10-s,1,3);R('#a66d47',a+4,b-9-s,1,3)}
+else if(pose=='carry'){R('#c99a5b',a-3,b-12,11,2);R('#a66d47',a,b-10,1,3)}
+else if(pose=='hammer'){const hx=d>0?a+4:a-1,up=(t*5+k|0)%2;R('#a66d47',hx,b-7-up*2,2,1);R('#7a4a21',hx+d,b-10-up*2+(up?0:2),1,3);R('#9aa4b8',hx+d-1,b-11-up*2+(up?0:2),3,2);if(!up){R('#fff27a',hx+d*3,b-5,1,1);R('#ff9a3a',hx+d*2,b-3,1,1)}}
+else R('#a66d47',d>0?a+4:a,b-6,1,3)};
+// frame: scaffold, floors with windows, the slab just placed
+if(stage<2&&n>0){for(const sx of[tx-6,tx-2])R(N(0x8b93a8),sx,top-8,1,g-top+8);for(let y=g-7;y>=top;y-=14){R(N(0xc99a5b),tx-7,y,7,1);R(N(0x8b93a8),tx-6,y-6,5,1)}}
+R(N(0x7b8296),tx-2,g-2,w+4,3);
+for(let f=0;f<n;f++){const y=g-(f+1)*7;R(N(col),tx,y,w,7);R(N(mix(col,0,.2)),tx+w-4,y,4,7);R(N(mix(col,0,.3)),tx,y,w,1);
+for(let q=3;q<w-6;q+=7){const lit=(stage==3&&(e0-build-4)*14>f*2+q/7)||(night>.3&&rnd(f*9+q)>.4);R(lit?'#ffd97a':N(0x5f9fd8),tx+q,y+2,4,4);if(!lit)R(N(0xbfe3ff),tx+q,y+2,1,2)}}
+R(N(0x6b4a32),tx+w/2-3,g-6,6,n?6:0);
+// tower crane: hook down, lift, travel, set the slab
+const cr=g-fl*7-30,mast=tx+w+22;for(let y=cr;y<g;y+=6){R(N(0xf2a900),mast,y,1,6);R(N(0xf2a900),mast+5,y,1,6);R(N(0xc98a00),mast+1+(y/6%2?3:0),y+1,2,2);R(N(0xc98a00),mast+2,y+3,2,1)}
+R(N(0xf2a900),tx-6,cr,mast-tx+20,2);R(N(0xf2a900),tx-6,cr+4,mast-tx+6,1);for(let a=tx-6;a<mast;a+=8)R(N(0xc98a00),a,cr+1,1,4);R(N(0x555e70),mast+12,cr+2,9,6);R(N(0xf4f7ff),mast-1,cr+4,8,7);R(N(0x5f9fd8),mast,cr+5,4,4);if(t%1<.5)R('#ff4a3a',mast+2,cr-3,2,2);
+const cp=stage==1?(e0%1.6)/1.6:0,sx=mast-13,tg=tx+w/2,rest=cr+16,low=g-9;
+let hx=sx,hy=rest;if(stage==1){if(cp<.14)hy=rest+(low-rest)*ease(cp/.14);else if(cp<.45)hy=low+(rest-low)*ease((cp-.14)/.31);else if(cp<.75)hx=sx+(tg-sx)*ease((cp-.45)/.3);else{hx=tg;hy=rest+(top-10-rest)*ease((cp-.75)/.25)}}else{hx=tg+Math.sin(t)*8}
+const sway=stage==1&&cp>.45&&cp<.75?Math.sin((cp-.45)*21)*2:0;R(N(0x333a4d),hx-2,cr+2,5,3);R(N(0x333a4d),hx+sway/2,cr+5,1,hy-cr-5);R('#ffc21a',hx-1+sway,hy,3,2);
+if(stage==1&&cp>.14){const sw=Math.min(w,30),a=hx+sway-sw/2;for(let q=0;q<sw/2;q+=3){R(N(0x333a4d),a+q,hy+2+(sw/2-q)/4,1,1);R(N(0x333a4d),a+sw-q,hy+2+(sw/2-q)/4,1,1)}R(N(col),a,hy+6,sw,4);R(N(mix(col,0,.3)),a,hy+9,sw,1)}
+if(stage==1&&n>0&&cp<.22)for(let k=0;k<12;k++){const d=k%2?1:-1,q=cp/.22;x.globalAlpha=1-q;R('#d9cdb8',tg+d*(w/2+q*(4+k)),top-rnd(k)*5*q,2,2);x.globalAlpha=1}
+// stock pile and cement mixer
+for(let k=0;k<3;k++)R(N(k%2?0xb7bfce:0xd5dbe6),sx-8,g-3-k*3,16,2);
+const mx=tx-30;R(N(0x555e70),mx,g-4,12,2);R('#111',mx+1,g-2,3,3);R('#111',mx+8,g-2,3,3);disc(N(0xe5772e),mx+6,g-9,5);R(N(0x333a4d),mx+6+Math.cos(t*4)*3,g-9+Math.sin(t*4)*3,2,2);
+// crew
+const walk=(a,b,sp,off)=>{const q=(t*sp+off)%2,d=q<1?1:-1;return[a+(b-a)*(q<1?q:2-q),d]};
+{const[a,d]=walk(mx+11,tx-10,.22,0);man(a,g,'carry',d)}
+if(stage==0){const q=ease(e/2);R(N(0x6b4a32),tx,g-1,w*q,2);man(tx+3,g,'hammer',1,1);man(tx+w-8,g,'hammer',-1,2);for(let k=0;k<5;k++){const v=(t*2+rnd(k))%1;R(N(0x8a6a48),tx+w/2+v*12-6+k*2,g-Math.sin(v*3.14)*9,1,1)}}
+else if(stage==1){if(n>0){man(tx+3,top,'hammer',1,0);man(tx+w-8,top,cp>.7?'idle':'hammer',-1,1)}man(sx-14,g,'idle',1);if(n>2)man(tx-7,g-7-((t*5)%((n-1)*7)),'walk',1,3)}
+else if(stage==2){const ex=tx+1+(w-6)*f2;if(epoxy){R('#8fe3ff',tx,g-1,(w)*f2,2);man(ex,g,'walk',1);R(N(0x333a4d),ex+4,g-4,4,1);R(N(0x333a4d),ex+7,g-4,1,4)}else{R('#1678e0',tx-1,top-2,(w+2)*f2,2);man(ex,top-2,'walk',1);R('#222',ex+5,top-4,3,2);R((t*12|0)%2?'#ff7a1a':'#ffe27a',ex+8,top-4,3,2)}man(tx+w+4,g,'idle',-1)}
+else{R('#1678e0',tx-1,top-2,w+2,2);const rise=ease((e0-build-4)/1.2),fy=top-2-16*rise;R(N(0x555e70),tx+w/2,fy,1,top-fy);for(let q=0;q<10;q++)for(const[c,k]of[['#1e9e4a',0],['#ffd21a',2],['#e0352b',4]])R(c,tx+w/2+1+q,fy+k+Math.sin(t*6+q*.6),1,2);
+man(tx+3,top-2,'cheer',1,0);man(tx+w-8,top-2,'cheer',-1,2);man(tx-12,g,'cheer',1,4);man(tx+w+8,g,'cheer',-1,1);
+const c=Math.max(0,e0-build-4);for(let k=0;k<40;k++){const a=rnd(k)*6.28,v=12+rnd(k+9)*22;R(['#ff4a6a','#ffd21a','#3cc8ff','#7be06a'][k%4],tx+w/2+Math.cos(a)*v*Math.min(1,c),top-14+Math.sin(a)*v*Math.min(1,c)*.6+c*c*4,2,2)}}
+x.restore();for(let q=W*.6-60;q<W*.6+75;q+=8){R('#ffc21a',q,g-2,7,2);R('#222',q+2,g-2,2,2)}
 R(N(C(5)),0,g,W,12);R(N(0x4a5268),0,g+3,W,7);for(let a=0;a<W;a+=12)R(N(0xdfe4ee),a,g+6,5,1);
 for(let k=0;k<4;k++){const d=k%2?-1:1,a=((rnd(k+4)*W+d*t*(14+k*4))%(W+30)+W+30)%(W+30)-15,y=g+(k%2?3:6);R(N([0xd9483b,0xffc21a,0x1678e0,0xffffff][k]),a,y,13,3);R(N(0x2b3450),a+3,y-2,7,2);R('#111',a+1,y+3,3,2);R('#111',a+9,y+3,3,2);if(night>.3)R('#fff3b0',d>0?a+13:a-3,y+1,3,1)}
 if(i!=1)for(let k=0;k<70;k++){const a=(rnd(k)*W+Math.sin(t+k)*6+W)%W,y=(rnd(k+30)*H+t*(i==3?12:18)*(.6+rnd(k)))%H;R(i==3?'#fff':i==2?'#e8701f':'#ff8fb8',a,y,i==3?1:2,i==3?1:2)}
