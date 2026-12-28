@@ -20,7 +20,7 @@ $admin=q('select * from admin')->fetch(); $in=!empty($_SESSION['admin']);
 if($_SERVER['REQUEST_METHOD']!=='POST'){
   $p=q('select * from projects order by sort,id')->fetchAll(PDO::FETCH_ASSOC);
   foreach($p as &$r) $r['media']=json_decode($r['media']);
-  out(['projects'=>$p,'logo'=>q("select v from settings where k='logo'")->fetchColumn()?:null,'admin'=>$in,'setup'=>!$admin]);
+  out(['projects'=>$p,'logo'=>q("select v from settings where k='logo'")->fetchColumn()?:null,'admin'=>$in,'faces'=>(object)q("select substr(k,6),v from settings where k like 'face:%'")->fetchAll(PDO::FETCH_KEY_PAIR),'setup'=>!$admin]);
 }
 if(($_SERVER['HTTP_X_HIWA']??'')!=='1') fail('Request refused.');
 $a=$_POST['action']??''; $t=fn($k)=>trim($_POST[$k]??'');
@@ -54,6 +54,12 @@ if($a==='logo'){
   $n=store($_FILES['logo']['tmp_name']??'',$_FILES['logo']['error']??4);
   $old=q("select v from settings where k='logo'")->fetchColumn(); if($old) drop([$old]);
   q("replace into settings values('logo',?)",[$n]); out(['ok'=>1]);
+}
+if($a==='face'){
+  $k='face:'.$t('name'); if($k==='face:') fail('Pick a team member.');
+  $n=store($_FILES['photo']['tmp_name']??'',$_FILES['photo']['error']??4);
+  $old=q('select v from settings where k=?',[$k])->fetchColumn(); if($old) drop([$old]);
+  q('replace into settings values(?,?)',[$k,$n]); out(['ok'=>1]);
 }
 $id=(int)($_POST['id']??0);
 $row=q('select * from projects where id=?',[$id])->fetch();

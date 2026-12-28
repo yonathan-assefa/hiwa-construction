@@ -10,6 +10,7 @@ button{background:#0066e0;color:#fff;border:0;cursor:pointer}button:disabled{opa
 <div id="panel" hidden><div class="bar"><button id="out" class="alt">Log out</button><button id="pw" class="alt">Change password</button></div>
 <form id="pwf" hidden><input name="password" type="password" placeholder="New password (at least 10 characters)" minlength="10" autocomplete="new-password" required><button>Save password</button></form>
 <form id="logof"><label>Company logo (PNG, JPG or WebP)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp" required></label><button>Upload logo</button></form>
+<form id="facef"><label>Team photo<select name="name" id="who"></select></label><input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required><button>Upload team photo</button></form>
 <form id="edit"><h2 id="h">Add a project</h2><input name="title" placeholder="Project name" required><input name="location" placeholder="Location" required>
 <select name="category"><option>Waterproofing</option><option>Epoxy flooring</option><option>Building</option></select>
 <select name="status"><option>In progress</option><option>Completed</option></select>
@@ -33,7 +34,8 @@ el('button','Move up','alt',()=>api('move',{id:p.id,dir:-1}).then(load)),el('but
 el('button','Delete','del',()=>{if(confirm('Delete "'+p.title+'" and its photos permanently?'))api('delete',{id:p.id}).then(()=>{say('Deleted.');F.reset();load()})}));$('rows').append(r)}}
 F.onsubmit=async e=>{e.preventDefault();$('save').disabled=true;say('Saving…');const d=new FormData(F);d.append('id',id);d.append('keep',JSON.stringify(media));for(const x of $('files').files)d.append('files[]',x);
 try{await api('save',d);F.reset();say('Saved. It is live on the website.');await load()}catch{}$('save').disabled=false};
-for(const[f,act,done]of[['setup','setup','Account created.'],['login','login',''],['pwf','password','Password changed.'],['logof','logo','Logo updated.']])$(f).onsubmit=e=>{e.preventDefault();api(act,new FormData(e.target)).then(()=>{e.target.reset();say(done);load()}).catch(()=>{})};
+for(const[f,act,done]of[['setup','setup','Account created.'],['login','login',''],['pwf','password','Password changed.'],['logof','logo','Logo updated.'],['facef','face','Team photo updated.']])$(f).onsubmit=e=>{e.preventDefault();api(act,new FormData(e.target)).then(()=>{e.target.reset();say(done);load()}).catch(()=>{})};
 $('out').onclick=()=>api('logout').then(load);$('pw').onclick=()=>$('pwf').hidden=!$('pwf').hidden;$('find').oninput=draw;
+fetch('index.html').then(r=>r.text()).then(h=>{for(const b of new DOMParser().parseFromString(h,'text/html').querySelectorAll('#about .card b'))$('who').append(el('option',b.textContent))});
 load().catch(()=>say('api.php is not responding. Check that PHP is running (see README).'));
 </script></body></html>

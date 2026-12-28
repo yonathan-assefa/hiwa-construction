@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hiwa Construction PLC</title><meta name="description" content="Building construction, waterproofing and epoxy flooring across Ethiopia since 2013."><link rel="icon" href="favicon.svg">
+<!doctype html><html lang="en"><head><script>try{document.documentElement.dataset.v=new URLSearchParams(location.search).get('v')||localStorage.v||'2'}catch{document.documentElement.dataset.v='2'}</script><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hiwa Construction PLC</title><meta name="description" content="Building construction, waterproofing and epoxy flooring across Ethiopia since 2013."><link rel="icon" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:84px}body{font:16px/1.65 Manrope,system-ui,sans-serif;color:#10213f;background:#bfe0ff;padding-bottom:36vh;overflow-wrap:anywhere}input,select{width:100%;min-width:0}.grid>*,form>*{min-width:0}
@@ -22,9 +22,19 @@ details{border-top:1px solid #10213f1a;padding:14px 0}summary{cursor:pointer;fon
 #job{position:absolute;bottom:100%;left:4px;width:max-content;max-width:min(230px,60vw);background:#fff;border-radius:12px;padding:8px 12px;font-size:.8rem;box-shadow:0 4px 16px #10213f33;transition:opacity .4s}#guide.far #job{left:auto;right:0}
 @media(max-width:900px),(max-height:500px){body{padding-bottom:130px}#guide,#eng{width:48px;height:74px}nav>a:not(.brand){padding:4px 8px;font-size:.82rem}.brand{width:100%}}
 @media(max-width:560px){.photos{grid-template-columns:1fr 1fr}.photos div:first-child{grid-row:auto;aspect-ratio:16/10}nav>a:not(.brand){padding:4px 5px;font-size:.78rem}}@media(max-height:500px){nav{position:static}}
+
+.face{width:64px;height:64px;border-radius:50%;background:#dbe8ff;display:block;margin-bottom:8px;object-fit:cover;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.face{animation:none}}
+#flip{padding:8px 14px;font-size:.82rem}
+[data-v="1"]{--ink:#10213f;--mute:#4a5872;--glass:#ffffff8c}[data-v="1"] body.night{--ink:#f5f8ff;--mute:#d3ddf5;--glass:#101a388c}
+[data-v="1"] body{color:var(--ink)}
+[data-v="1"] :is(nav,header,section,#job){background:var(--glass);backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);border:1px solid #fff9;box-shadow:inset 0 1px 0 #fff9,0 18px 50px #14326429;border-radius:34px}
+[data-v="1"] nav{width:min(1040px,100% - 20px);margin:10px auto;top:10px;padding:8px 14px;border-radius:30px}
+[data-v="1"] header{text-align:center;margin-top:36px}[data-v="1"] header p{margin-inline:auto;color:var(--mute)}
+[data-v="1"] :is(.card p,summary){color:var(--mute)}[data-v="1"] :is(button,.btn){border-radius:99px;background:linear-gradient(#2a92ff,#0066e0);color:#fff}
+[data-v="1"] .filters button[aria-pressed=false]{background:#ffffffb3;color:#10213f}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas>
-<nav><a class="brand" href="#"><span id="logo">H</span>Hiwa Construction</a><a href="#works">Projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="admin.html">Admin login</a></nav>
+<nav><a class="brand" href="#"><span id="logo">H</span>Hiwa Construction</a><a href="#works">Projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="admin.html">Admin login</a><button id="flip"></button></nav>
 <header><h1>We build it.<br>We keep the water out.</h1><p>Building construction, waterproofing and epoxy flooring across Ethiopia, since 2013.</p><a class="btn" href="#works">See our projects</a></header>
 <section aria-label="Photos"><div class="photos"><div style="background-image:url(images/1.jpg)" role="img" aria-label="Hiwa site photo 1"></div><div style="background-image:url(images/2.jpg)" role="img" aria-label="Hiwa site photo 2"></div><div style="background-image:url(images/3.jpg)" role="img" aria-label="Hiwa site photo 3"></div><div style="background-image:url(images/4.jpg)" role="img" aria-label="Hiwa site photo 4"></div><div style="background-image:url(images/5.jpg)" role="img" aria-label="Hiwa site photo 5"></div><div style="background-image:url(images/6.jpg)" role="img" aria-label="Hiwa site photo 6"></div></div></section>
 <section id="services"><h2>What we do</h2><div class="grid"><div><h3>Waterproofing</h3><p>Membrane, cementitious and crystalline systems for roofs, basements and wet rooms.</p></div><div><h3>Epoxy flooring</h3><p>Hard, clean floors for factories, health centers and offices.</p></div><div><h3>Building construction</h3><p>Offices, homes, commercial buildings, schools, hospitals and warehouses.</p></div></div></section>
@@ -157,4 +167,15 @@ else{const wave=!walk&&talk&&beat;P(sl,24,21,4,wave?5:9);P(sk,(wave?27:24)-sw,wa
 }
 function loop(now){if(now-last>33){t+=Math.min(.1,(now-last)/1000);last=now;draw()}requestAnimationFrame(loop)}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=28;draw()}else requestAnimationFrame(loop);})();
+</script><script>
+const flip=document.getElementById('flip'),root=document.documentElement,label=()=>flip.textContent=root.dataset.v=='1'?'Try clean design':'Try glass design';label();
+flip.onclick=()=>{root.dataset.v=root.dataset.v=='1'?'2':'1';try{localStorage.v=root.dataset.v}catch{}history.replaceState(null,'',location.pathname+location.hash);label()};
+// Placeholder pixel faces, replaced by real photos uploaded in the admin page.
+const people=[...document.querySelectorAll('#about .grid:not(.stats) .card')].filter(c=>c.querySelector('b')&&c.closest('details').textContent.includes('Experienced'));
+const faces=people.map((card,i)=>{const c=document.createElement('canvas');c.className='face';c.width=c.height=16;c.style.animationDelay=-i*.4+'s';c.setAttribute('aria-hidden','true');card.prepend(c);return c});
+function paint(c,i,blink){const x=c.getContext('2d'),r=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},skin=['#8d5a3b','#a66d47','#74462c','#b98058'][i%4];x.clearRect(0,0,16,16);
+r(['#2f6fdb','#e5772e','#2f9e6b','#7a58c1','#c0392b'][i%5],3,13,10,3);r(skin,4,5,8,8);r('#1c1210',3,5,1,3+i%3*2);r('#1c1210',12,5,1,3+i%3*2);
+r(i%2?'#f7b500':'#fff',4,2,8,3);r(i%2?'#d99a00':'#cfd8e8',3,5,10,1);r('#111',6,blink?8:7,1,blink?1:2);r('#111',9,blink?8:7,1,blink?1:2);r('#4a1f18',6,11,4,1);if(i%3==1)r('#1c1210',5,12,6,1)}
+faces.forEach((c,i)=>{paint(c,i);setInterval(()=>{paint(c,i,1);setTimeout(()=>paint(c,i),140)},2600+i*370)});
+fetch('api.php').then(r=>r.json()).then(r=>people.forEach((card,i)=>{const f=r.faces[card.querySelector('b').textContent];if(!f)return;const m=new Image();m.className='face';m.alt='';m.src='uploads/'+f;faces[i].replaceWith(m)})).catch(()=>{});
 </script></body></html>
