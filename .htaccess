@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(seed|setup-key)\.php$">
+Require all denied
+</FilesMatch>

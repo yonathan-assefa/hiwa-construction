@@ -1,19 +1,13 @@
-# Hiwa Construction website
+# Hiwa Construction website (cPanel / PHP)
 
-Static site (`index.html`, `admin.html`) with Supabase for the database, admin login and photo storage.
+1. cPanel > File Manager: upload everything into `public_html` (turn on "show hidden files"). Choose PHP 8.
+2. Edit `setup-key.php` and replace CHANGE-ME with a secret phrase.
+3. Turn on SSL, open `https://yourdomain/admin.html`, create the admin account.
 
-## Go live
-1. Create a free project at supabase.com.
-2. Authentication > Sign In / Providers: turn **off** "Allow new users to sign up".
-3. Authentication > Users > Add user: the admin's email and a strong password (tick Auto confirm).
-4. SQL Editor: paste `setup.sql`, change `CHANGE-ME@example.com` to that email, Run.
-5. Put the Project URL and the **publishable / anon** key in `config.js`. Never the secret or service_role key.
-6. GitHub: Settings > Pages > Deploy from a branch > `main`, `/ (root)`.
-
-Log in from "Admin login" in the website menu. Project names, details, photos and order are all edited there.
-
-## At final launch
-Delete the `<meta name="robots" content="noindex">` line in `index.html` so search engines can list the site.
+No database to create: it is made automatically in `data/`. Back up `data/` and `uploads/`.
+Forgot the password: delete the row in the `admin` table, or delete `data/site.sqlite` (this also resets all projects).
+Fixed photos: `images/1.jpg` to `6.jpg`. Logo: upload it in the admin page.
+Before launch, remove the `noindex` line in `index.html`.
 
 ---
 # hiwa-construction
