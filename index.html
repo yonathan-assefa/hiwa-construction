@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiwa Construction PLC</title>
+<meta name="description" content="Hiwa Construction PLC: building construction, waterproofing and epoxy flooring across Ethiopia since 2013.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1b33;--mute:#44516b;--blue:#0066e0;--glass:rgba(255,255,255,.74);--spring:cubic-bezier(.3,1.5,.5,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#bfe0ff;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,Inter,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:42vh}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}canvas{image-rendering:pixelated}
+h1,h2,.num{font-family:'Jersey 25',Inter,sans-serif;font-weight:400;letter-spacing:.015em;line-height:1}
+h1{font-size:clamp(3.4rem,10vw,7rem)}h2{font-size:clamp(2.4rem,6vw,3.4rem);margin-bottom:16px}h3{margin:22px 0 10px;font-size:1.15rem}
+.glass,section,nav,#season{background:var(--glass);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 18px 50px rgba(20,50,100,.16)}
+section,.hero{max-width:980px;width:calc(100% - 28px);margin:0 auto 28px;padding:clamp(20px,4vw,44px);border-radius:34px}
+.hero{margin-top:36px;text-align:center}.hero p{max-width:46ch;margin:14px auto 22px;font-size:1.15rem;color:var(--mute)}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;width:max-content;max-width:calc(100% - 20px);margin:10px auto;display:flex;gap:4px;padding:6px;border-radius:99px;overflow-x:auto;white-space:nowrap}
+nav a,nav b{padding:6px 13px;border-radius:99px;color:inherit;text-decoration:none;font-size:.9rem;font-weight:500;transition:.35s var(--spring)}nav b{font-weight:700}
+nav a:hover{background:#fff;transform:scale(1.07)}
+button,.btn{font:600 1rem/1 -apple-system,Inter,sans-serif;background:linear-gradient(#2a92ff,var(--blue));color:#fff;border:0;border-radius:99px;padding:14px 22px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(0,102,224,.3);transition:transform .4s var(--spring)}
+button:hover,.btn:hover{transform:scale(1.04)}button:active,.btn:active{transform:scale(.95)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:rgba(20,50,100,.08);border-radius:24px;width:max-content;max-width:100%;margin-bottom:18px}
+.filters button{padding:10px 16px}.filters button[aria-pressed=false]{background:none;box-shadow:none;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{position:relative;overflow:hidden;background:linear-gradient(150deg,#fff,rgba(255,255,255,.55));border:1px solid #fff;border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(20,50,100,.1);transition:.45s var(--spring)}
+.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 34px rgba(20,50,100,.2)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);translate:-120% 0;transition:translate .8s;pointer-events:none}.card:hover:after{translate:120% 0}
+.card h3{margin:0 0 6px}.card.on small{color:#a35200;font-weight:700}.card img,.card video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin-bottom:10px}
+.num{font-size:2.6rem;color:var(--blue)}
+ul,ol{padding-left:20px}.cols{columns:230px}table{border-collapse:collapse;width:100%}td{padding:9px 6px;border-bottom:1px solid rgba(20,50,100,.12);vertical-align:top}
+details{background:rgba(255,255,255,.65);border-radius:18px;padding:15px 18px;margin-top:10px}summary{cursor:pointer;font-weight:600}
+details[open]>:not(summary){animation:in .45s var(--spring)}@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+input,select{font:inherit;padding:12px 14px;width:100%;border:1px solid rgba(20,50,100,.15);border-radius:14px;background:#fff;color:var(--ink)}form{display:grid;gap:10px;max-width:440px}
+#season{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:5;color:var(--ink);background:var(--glass)}
+@supports (animation-timeline:view()){section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 220px}@keyframes rise{from{opacity:.3;transform:translateY(50px) scale(.96)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/*liquid*/
+:root{--glass:rgba(255,255,255,.36);--edge:rgba(255,255,255,.75);--card:rgba(255,255,255,.34)}
+body.night{--ink:#f5f8ff;--mute:#d3ddf5;--blue:#7cc0ff;--glass:rgba(16,26,56,.42);--edge:rgba(255,255,255,.28);--card:rgba(255,255,255,.09)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:var(--ink);font-optical-sizing:auto}
+h1,h2,.num{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;font-weight:750;letter-spacing:-.035em;line-height:1.05}
+h1{font-size:clamp(2.6rem,8vw,5.2rem)}h2{font-size:clamp(1.9rem,4.5vw,2.7rem)}.num{font-size:2rem;font-variant-numeric:tabular-nums}
+.glass,section,nav,#season{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 45%,rgba(255,255,255,.1)),var(--glass);backdrop-filter:blur(14px) saturate(2.1) brightness(1.06);-webkit-backdrop-filter:blur(14px) saturate(2.1) brightness(1.06);border:0;box-shadow:inset 1.5px 1.5px 1px var(--edge),inset -1px -1px 1px var(--edge),inset 0 0 24px rgba(255,255,255,.18),0 20px 50px rgba(5,20,60,.22);transition:background-color .8s,color .8s}
+nav{position:sticky}#season{position:fixed}
+.glass:after,section:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,20%) var(--my,0%),rgba(255,255,255,.28),transparent 60%)}
+.card,details,.filters,input,select{background:var(--card);border:0;box-shadow:inset 1px 1px 1px var(--edge),inset -1px -1px 1px rgba(255,255,255,.2);color:var(--ink)}
+select option{color:#0d1b33}input::placeholder{color:var(--mute)}
+.filters button[aria-pressed=false],nav a,#season{color:var(--ink)}nav a:hover{background:var(--card)}.card.on small{color:inherit;background:rgba(255,184,0,.35);padding:3px 10px;border-radius:99px}
+#guide{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+#eng{width:80px;height:120px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 8px rgba(0,10,40,.35))}
+#guide .glass#job{position:relative;margin:0;max-width:min(250px,56vw);padding:10px 14px;border-radius:20px 20px 20px 6px;font-size:.82rem;font-weight:600;line-height:1.35}
+/*lavish rim*/
+.glass,section,nav,#season{box-shadow:inset 0 1.5px 0 var(--edge),inset 0 -10px 24px -14px var(--edge),inset 10px 0 24px -18px #7fd4ff,inset -10px 0 24px -18px #ff9ad5,0 2px 6px rgba(5,20,60,.12),0 30px 70px -10px rgba(5,20,60,.34)}
+.glass:before,section:before,nav:before,#season:before,.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--a,210deg),#fff,rgba(255,255,255,.08) 18%,#9fe3ff 32%,rgba(255,255,255,.1) 48%,#fff 58%,rgba(255,255,255,.08) 70%,#ffc2ea 84%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@property --a{syntax:"<angle>";inherits:false;initial-value:210deg}.glass:before,nav:before,#season:before{animation:rim 9s linear infinite}@keyframes rim{to{--a:570deg}}
+@media(prefers-reduced-motion:reduce){*:before{animation:none!important}}
+#guide{transition:none}#job{transition:opacity .5s}#hello{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(8,18,45,.25)}#hello .glass{max-width:430px;padding:34px;border-radius:36px;text-align:center;background-color:rgba(255,255,255,.72);color:#0d1b33;animation:in .7s var(--spring)}#hello p{margin:0 0 20px}
+.tile{display:block;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+/*roam*/
+#guide{left:0;top:auto;bottom:env(safe-area-inset-bottom,0px);width:100px;height:155px;display:block}
+#eng{display:block;width:100px;height:155px;touch-action:manipulation}
+#guide .glass#job{position:absolute;bottom:100%;left:0;width:max-content;max-width:min(240px,62vw)}
+#guide.low .glass#job{bottom:auto;top:100%}#guide.far .glass#job{left:auto;right:0}
+#eng{filter:drop-shadow(0 3px 2px rgba(0,10,40,.45))}
+.brand{display:flex;align-items:center;gap:8px}.brand img{height:30px;max-width:130px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+
+#menu{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.card,td,h2{overflow-wrap:anywhere}.num{font-size:clamp(1.45rem,6vw,2rem)}
+.shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:10px}.card .shots>*{flex:0 0 100%;scroll-snap-align:start;margin:0}
+@media(max-width:760px){
+nav{width:calc(100% - 20px);flex-wrap:wrap;border-radius:26px;justify-content:space-between;align-items:center}
+#menu{display:block;padding:10px 18px}nav a{display:none;flex:1 0 45%;padding:11px 12px}nav.open a{display:block}}
+@media(max-width:900px),(max-height:500px){
+body{padding-bottom:150px}#guide,#eng{width:56px;height:87px}
+#guide .glass#job{font-size:.74rem;padding:8px 11px;max-width:min(200px,60vw)}
+#season{padding:10px 14px;font-size:.85rem}
+.glass,section,nav,#season{backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6)}
+section,.hero{width:calc(100% - 20px);border-radius:24px;padding:20px 16px;margin-bottom:18px}}
+@media(max-height:500px){nav{position:relative;top:0}}
+</style><link rel="icon" href="favicon.svg">
+</head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav><b class="brand"><img src="favicon.svg" alt=""><span>HIWA</span></b><button id="menu" aria-expanded="false">Menu</button><a href="#about">About</a><a href="#services">Services</a><a href="#works">Works</a><a href="#team">Team</a><a href="#methods">Methods</a><a href="#contact">Contact</a><a href="admin.html" id="adm">Admin login</a></nav>
+<header class="hero glass"><h1>We build it.<br>We keep the water out.</h1><p>Building construction, waterproofing and epoxy flooring across Ethiopia, since 2013.</p><a class="btn" href="#works">See our work</a></header>
+<div id="guide"><p id="job" class="glass"></p><canvas id="eng" width="40" height="62" role="button" tabindex="0" aria-label="Site engineer: tap for facts" onkeydown="if(event.key==='Enter')this.click()"></canvas></div>
+<button id="season" aria-label="Skip to the next season"></button>
+<section id="about"><h2>About Hiwa</h2><p>Hiwa Construction PLC is an independent Ethiopian civil construction firm. It began in 2013 as Mengistu Tegegne General Contractor, doing waterproofing works, and became a PLC in 2019. Founded by Eng. Mengistu Tegegne, it delivers quality work on time at a competitive price, works in partnership with clients, and uses flexible project management on projects of every size.</p><h3>Objectives</h3><p>Take part in building the country’s infrastructure and satisfy our clients by doing our best work.</p><ul class=""><li>Client satisfaction through compliance with construction requirements</li><li>Efficient, effective, standard service</li><li>Healthy competition on cost and quality</li><li>Contribute to the economy and people’s well-being</li><li>Stay profitable and keep creating jobs and services</li><li>Train employees in new construction technology</li><li>Do business with integrity and responsibility</li></ul><h3>Company facts</h3><table><tr><td>Category<td>Building contractor, Category 3 (GC-3)</tr><tr><td>Registered<td>2019 G.C., Addis Ababa</tr><tr><td>Registered with<td>Ministry of Works and Urban Development; Trade and Industrial Development Bureau</tr><tr><td>General Manager<td>Mengistu Tegegne</tr><tr><td>Deputy General Manager<td>Masho Kidane</tr><tr><td>Construction Head<td>Eng. Birhanu Shiferaw</tr></table><h3>Annual construction turnover</h3><div class="grid"><div class="card"><div class="num">201,302,795</div>ETB, 2017 E.C.</div><div class="card"><div class="num">122,824,218</div>ETB, 2016 E.C.</div><div class="card"><div class="num">88,412,721</div>ETB, 2015 E.C.</div><div class="card"><div class="num">137,513,245</div>ETB, three-year average</div></div></section><section id="services"><h2>Services</h2><ul class="cols"><li>Waterproofing supply and application</li><li>Epoxy flooring</li><li>Office buildings</li><li>Residential houses</li><li>Commercial buildings</li><li>Schools and training centers</li><li>Stores and warehouses</li><li>Hospitals and health centers</li><li>Workshops</li><li>Other related works</li></ul></section><section id="works"><h2>Work experience</h2><div class="filters" id="f"></div><div class="grid" id="g"></div></section><section id="team"><h2>Our team</h2><p>Experienced engineers with permanent and temporary staff, plus specialists hired when a project needs them. We follow legal obligations, standards and codes of practice, and build a culture of safety. A sample of our people:</p><br><div class="grid"><div class="card"><b>Masho Kidane</b><br>Project Manager, civil engineer</div><div class="card"><b>Ermias Worku</b><br>Site engineer</div><div class="card"><b>Abdulwahid Ahmed</b><br>Site engineer</div><div class="card"><b>Mulugeta Sahile</b><br>Office engineer</div><div class="card"><b>Alemayehu Bekele</b><br>Quantity surveyor</div><div class="card"><b>Meskerem Getachew</b><br>Electromechanical engineer</div><div class="card"><b>Hintsa Hailu</b><br>Electrical foreman</div><div class="card"><b>Getahun Abayneh</b><br>Foreman</div><div class="card"><b>Assefa Haile</b><br>Construction foreman</div><div class="card"><b>Woldetensae Akale</b><br>Sanitary foreman</div><div class="card"><b>Begashaw Gizaw</b><br>Surveyor</div></div><details><summary>Head office organization</summary><p>The General Manager is supported by an executive assistant, secretarial and documentation, legal and audit services. Departments:</p><ul class=""><li>Procurement and Supplies Management</li><li>Human Resource and Administration</li><li>Finance</li><li>Engineering and Construction (runs construction projects)</li><li>Equipment Administration and Maintenance</li><li>Contract Administration</li></ul></details><details><summary>Site organization</summary><p>Led by the Project Manager: site engineer, construction and sanitary foremen, quantity surveyor, data collector, landscape expert, logistics and store, finance and administration, accountant and HR.</p></details></section><section id="methods"><h2>How we work</h2><details><summary>Membrane waterproofing</summary><p>For basement walls, roof slabs, terraces, gutters and exposed structures.</p><ol class=""><li>Clean off loose material, oil, salts and mould (5% chlorine solution), repair cracks, fill corners with 50×50 mm cement-sand fillets, and dry completely.</li><li>Prime with bituminous primer (ASTM D41, 4–5 m² per litre) and let dry.</li><li>Torch on the rolls with 100 mm side laps and 200 mm end laps; inspect joints.</li><li>Vertical faces get two layers of 3–4 mm membrane, 150 mm laps, at least 150 mm above ground, sealed into a groove.</li><li>Protect with boards, flashing, polythene and a 50 mm screed, then submit for the Engineer’s approval.</li></ol></details><details><summary>Cementitious waterproofing</summary><p>For wet rooms: toilets, kitchens and bathrooms. Generally not for weather-exposed areas or expansion joints.</p><ol class=""><li>Mix powder into liquid with a low-speed mixer, never by hand.</li><li>Apply coats of up to 2 mm, the second after 6–8 hours, with mesh over hairline cracks. Use within 45 minutes at 25°C.</li><li>Protect from heat and wind; cure with a wet sponge or light spray for at least 2 days.</li><li>Get written approval before covering it.</li></ol></details><details><summary>Crystalline waterproofing</summary><p>Active ingredients react with lime and moisture in concrete, growing crystals that fill pores and cracks. It reseals when water returns.</p><ul class=""><li>Surface coating: open the pores, saturate, brush or spray, cure after 2–3 hours.</li><li>Admixture: added to concrete during mixing.</li><li>Dry shake: spread on the slab and power-trowelled in.</li></ul><p>Works on new and old concrete, resists high water pressure, chlorides, sulphates, carbonation, abrasion, freeze-thaw and alkali reaction, adds strength, and self-heals cracks up to 0.5 mm. Used in basements, parking, slabs, tunnels, joints, foundations, tanks, vaults, pools, treatment plants, channels, bridges, dams and marine structures.</p></details><details><summary>Epoxy flooring</summary><ol class=""><li>Prepare the surface, for example by grinding.</li><li>Sweep and clean.</li><li>Prime with a suitable epoxy primer.</li><li>Fill cracks and holes with epoxy grout.</li><li>Apply the first coat.</li><li>Sand and fill again.</li><li>Apply the final coat.</li></ol></details><details><summary>Safety and equipment</summary><p>Work follows the project safety plan and municipal rules, with lighting for night work.</p><ul class="cols"><li>Wire and soft brushes</li><li>Air compressor</li><li>Paint brushes and rollers</li><li>Trowel and spatula</li><li>Heavy-duty slow-speed drill</li><li>Mixing paddle</li><li>Spraying machine and nozzle</li><li>Torch</li><li>Metal tape</li><li>Chipping machine</li><li>Hammering machine</li><li>Grinder</li><li>Other hand tools</li></ul></details></section>
+
+<section id="contact"><h2>Let’s build something.</h2><p>Tell us what you need and send it straight to our inbox.</p>
+<div class="grid" style="margin:18px 0"><a class="card tile" href="tel:+251911225786"><b>📞 Call</b><br>0911 22 57 86</a><a class="card tile" href="tel:+251912441744"><b>📱 Second line</b><br>0912 44 17 44</a><a class="card tile" href="mailto:masho.kidane@yahoo.com"><b>✉️ Email</b><br>masho.kidane@yahoo.com</a><a class="card tile" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yeka+Sub-city+Woreda+05+Addis+Ababa"><b>📍 Visit</b><br>Yeka Sub-city, Woreda 05, 2nd floor 201</a></div>
+<form onsubmit="event.preventDefault();location.href='mailto:masho.kidane@yahoo.com?subject='+encodeURIComponent('Enquiry: '+this.k.value)+'&body='+encodeURIComponent(this.m.value+'\n\n'+this.n.value)"><select name="k" aria-label="Service"><option>Waterproofing</option><option>Epoxy flooring</option><option>Apartment or building construction</option></select><input name="n" placeholder="Your name and phone" aria-label="Your name and phone" required><input name="m" placeholder="Tell us about your site" aria-label="About your site" required><button>Write the email</button></form></section>
+<script src="config.js"></script>
+<script>const CATS=['Waterproofing','Epoxy flooring','Building'],BUILTIN=[{"sort": 1, "title": "Gofa apartment block 17-05B (first contract)", "location": "Addis Ababa", "category": "Building", "status": "In progress"}, {"sort": 2, "title": "Gofa apartment block 17-05B (second contract)", "location": "Addis Ababa", "category": "Building", "status": "In progress"}, {"sort": 3, "title": "Dire Dawa apartment and East Command building", "location": "Dire Dawa", "category": "Waterproofing", "status": "Completed"}, {"sort": 4, "title": "Megenagna 40/60 housing, 2B+G+13", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 5, "title": "Bole Ayat 40/60 housing, 2B+G+10 (Nigusie Werqe BC)", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 6, "title": "Waterproofing for United Construction PLC", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 7, "title": "Waterproofing for Mohammed Yesuf BC", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 8, "title": "Waterproofing for Getachew Atsebeha BC", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 9, "title": "Waterproofing for Mela Engineering & Construction PLC", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 10, "title": "Gofa Camp apartments", "location": "Addis Ababa", "category": "Waterproofing", "status": "In progress"}, {"sort": 11, "title": "Epoxy flooring for Ethiopian Construction Works Corporation", "location": "Addis Ababa", "category": "Epoxy flooring", "status": "In progress"}, {"sort": 12, "title": "Federal Police and Rapid Force apartments", "location": "Dire Dawa", "category": "Waterproofing", "status": "Completed"}, {"sort": 13, "title": "Afar Education Bureau head office maintenance", "location": "Afar", "category": "Building", "status": "Completed"}, {"sort": 14, "title": "Ana Sora Woreda administration", "location": "Guji, Oromia", "category": "Waterproofing", "status": "Completed"}, {"sort": 15, "title": "Shinile Health Center", "location": "Somali Region", "category": "Epoxy flooring", "status": "Completed"}, {"sort": 16, "title": "Pharmaceutical factory floors", "location": "Debre Birhan", "category": "Epoxy flooring", "status": "Completed"}, {"sort": 17, "title": "Social Security Administration building", "location": "Hawassa", "category": "Epoxy flooring", "status": "In progress"}, {"sort": 18, "title": "Social Security Administration building", "location": "Bahir Dar", "category": "Epoxy flooring", "status": "In progress"}, {"sort": 19, "title": "Janmeda peacekeeping G+3 building", "location": "Addis Ababa", "category": "Building", "status": "In progress"}, {"sort": 20, "title": "Bole Ayat 40/60 housing, 2B+G+10", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}, {"sort": 21, "title": "Meri Loke 40/60 housing, 2B+G+13", "location": "Addis Ababa", "category": "Waterproofing", "status": "Completed"}];
+const g=document.getElementById('g'),f=document.getElementById('f'),C=window.HIWA||{};let works=C.url?[]:BUILTIN,cur='All',note=C.url?'Loading projects…':'';
+function list(){g.textContent='';const shown=works.filter(w=>cur=='All'||w.category==cur||w.status==cur);
+if(!shown.length)g.textContent=note||'No projects here yet.';
+shown.forEach(w=>{const d=document.createElement('article');d.className='card'+(w.status=='In progress'?' on':'');
+if(w.media&&w.media.length){const box=document.createElement('div');box.className='shots';for(const path of w.media){const v=/\.(mp4|webm|mov)$/i.test(path),m=document.createElement(v?'video':'img');v?(m.controls=true,m.preload='metadata',m.playsInline=true):(m.alt=w.title,m.loading='lazy');m.src=C.url+'/storage/v1/object/public/media/'+path;box.append(m)}d.append(box)}
+for(const[tag,x]of[['h3',w.title],['p',w.location+', '+w.category],['p',w.description],['small',w.status+(w.media&&w.media.length>1?' (swipe for '+w.media.length+' photos)':'')]]){if(!x)continue;const e=document.createElement(tag);e.textContent=x;d.append(e)}g.append(d)})}
+['All',...CATS,'In progress','Completed'].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.ariaPressed=n==cur;b.onclick=()=>{cur=n;[...f.children].forEach(c=>c.ariaPressed=c==b);list()};f.append(b)});list();
+function pull(){fetch(C.url+'/rest/v1/projects?select=*&order=sort.asc,created_at.desc',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():Promise.reject()).then(r=>{works=r;note='';list()}).catch(()=>{note='Projects couldn’t load. Check your connection and reload the page.';list()})}
+if(C.url)pull();
+const menu=document.getElementById('menu'),bar=menu.parentNode;menu.onclick=()=>menu.ariaExpanded=bar.classList.toggle('open');
+bar.addEventListener('click',e=>{if(e.target.tagName=='A'){bar.classList.remove('open');menu.ariaExpanded=false}});
+try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))document.getElementById('adm').textContent='Admin panel'}catch{}
+(()=>{const cv=document.getElementById('c'),x=cv.getContext('2d'),sb=document.getElementById('season');
+const job=document.getElementById('job');let W,H,t=0,last=0;const size=()=>{const z=Math.max(1.5,Math.min(3,innerWidth/400));W=cv.width=Math.ceil(innerWidth/z);H=cv.height=Math.ceil(innerHeight/z)};size();addEventListener('resize',()=>{size();go(goal);gx=goal;draw()});
+const L=20,S=[['Spring',0x7fbcff,0xffe0ec,0x9fd3a8,0xff9fc0,0x78c272],['Summer',0x2f8fff,0xc4ebff,0x5cb882,0x249a52,0x55aa52],['Autumn',0x6f98d4,0xffd3a0,0xc49a62,0xe8701f,0xa68a4c],['Winter',0x8fa6c9,0xe6edf8,0xc3d3ea,0xdfe9f7,0xeef4fc]];
+const mix=(a,b,p)=>[16,8,0].reduce((r,k)=>r|((a>>k&255)+((b>>k&255)-(a>>k&255))*p)<<k,0),hex=c=>'#'+c.toString(16).padStart(6,'0');
+const R=(c,a,b,w,h)=>{x.fillStyle=typeof c=='number'?hex(c):c;x.fillRect(a|0,b|0,Math.ceil(w),Math.ceil(h))},rnd=i=>Math.abs(Math.sin(i*91.7)*4375.5)%1;
+const disc=(c,a,b,r)=>{for(let y=-r;y<=r;y++){const w=Math.sqrt(r*r-y*y)|0;R(c,a-w,b+y,w*2+1,1)}};
+const guide=document.getElementById('guide'),eng=document.getElementById('eng');
+let hold=9,fi=0,until=9,pt=0,gx=14,gy=0,goal=gx,goalY=gy,odo=0,face=1,act='',actEnd=0,was='',last2='';const say=(m,sec)=>{job.textContent=m;until=t+sec};
+job.textContent='Selam! 👋 Welcome to Hiwa Construction. I’m your site engineer. Move around and I’ll follow you, or tap me.';
+const LINES={about:'Suit on! Let me tell you who we are.',services:'Here is everything we can do for you.',works:'These are the jobs we’re proud of.',team:'Meet the people behind the hard hats.',methods:'This is how we keep water out.',contact:'Let’s talk business.'};
+const DO={work:[['hammer','Watch this: every nail counts.'],['toss','Hats off to a job done right!'],['plan','Here are the drawings. We build to plan.']],suit:[['bow','Welcome. It’s an honour to have you.'],['tie','Sharp work needs a sharp tie.'],['case','Our papers are in order: GC-3 contractor.'],['hand','Let’s shake on it. Call 0911 22 57 86.']]};
+const go=(a,b)=>{goal=Math.max(4,Math.min(innerWidth-eng.offsetWidth-4,a));goalY=0};
+const follow=e=>{if(!e.target||!e.target.closest||e.target===eng||t<actEnd)return;const a=e.clientX,b=e.clientY;
+if(e.target.closest('a,button,input,select,summary,label')){if(b>innerHeight-220&&Math.abs(gx+eng.offsetWidth/2-a)<160)go(a>innerWidth/2?a-240:a+160)}
+else if(Math.abs(gx+eng.offsetWidth/2-a)>110)go(a-eng.offsetWidth/2)};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')follow(e)},{passive:true});addEventListener('pointerdown',follow,{passive:true});
+eng.onclick=()=>{const list=DO[['about','team','contact'].includes(was)?'suit':'work'],[a,m]=list[fi++%list.length];act=a;actEnd=t+2.4;goal=gx;goalY=gy;say(m,5);hold=t+5;draw()};
+sb.onclick=()=>{t=(Math.floor(t/L)+1)*L+1;draw()};
+function draw(){const u=t/L,i=Math.floor(u)%4,p=Math.max(0,(u%1-.75)*4),C=k=>mix(S[i][k],S[(i+1)%4][k],p),
+day=(u%1),night=Math.max(0,Math.min(1,(Math.abs(day-.7)*-1+.22)*6)),N=c=>mix(c,0x0b1433,night*.72),g=H-12;
+document.body.classList.toggle('night',night>.45);sb.textContent=S[p>.5?(i+1)%4:i][0]+' ›';
+const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,hex(N(C(1))));sky.addColorStop(1,hex(mix(C(2),0x2a2f66,night*.7)));R(sky,0,0,W,H);
+for(let k=0;k<60;k++)if(night>rnd(k))R('#fff',rnd(k+1)*W,rnd(k+2)*H*.6,1,1);
+const a=Math.PI*(1+((day+.1)%1));disc(night>.5?'#eef2ff':'#ffd54a',W/2+Math.cos(a)*W*.42,H*.55+Math.sin(a)*H*.42,7);
+for(let k=0;k<5;k++){const cx=(rnd(k)*W+t*(2+k))%(W+60)-30,cy=12+rnd(k+7)*H*.3,c=N(0xffffff);disc(c,cx,cy,5);disc(c,cx+8,cy-3,7);disc(c,cx+17,cy,5);R(c,cx,cy,17,6)}
+for(const[sp,y,d,z]of[[16,.1,1,1],[9,.22,-1,.6]]){const a=d>0?(t*sp)%(W+120)-60:W+60-(t*sp)%(W+120),b=H*y,c=N(0xffffff),Q=(col,dx,dy,w,h)=>R(col,a+(d>0?dx:-dx-w)*z,b+dy*z,w*z,h*z);
+x.globalAlpha=.4;Q('#fff',-48,2,44,1);x.globalAlpha=1;Q(c,0,0,24,5);Q(c,24,1,3,3);Q(c,0,-6,4,6);Q(N(0xb9c6da),8,3,7,7);Q(N(0x1678e0),2,2,22,1);for(let m=7;m<21;m+=3)Q(N(0x24406a),m,1,1,1)}
+for(let k=0;k<9;k++){const a=(t*(11+k%3)+rnd(k)*40+k*9+(k>4?W*.55:0))%(W+40)-20,b=H*(k>4?.34:.18)+k%4*5+Math.sin(t*2+k)*2,f=(t*5+k|0)%2,c=N(0x26324d);R(c,a,b+f,2,1);R(c,a+2,b+1,1,1);R(c,a+3,b+f,2,1)}
+for(let k=0,q=0;q<W;k++){const w=14+rnd(k+6)*12|0,h=30+rnd(k+3)*30|0,c=N(mix(0x7f9cc4,C(2),.55));R(c,q,g-h,w,h);for(let y=g-h+3;y<g-3;y+=6)for(let j=q+2;j<q+w-2;j+=5)R(night>.3&&rnd(k*7+y+j)>.65?'#d9bd7c':N(mix(0xc6dcf2,C(2),.5)),j,y,2,3);q+=w+1}
+{const N=c=>mix(mix(c,C(2),.3),0x0b1433,night*.7),g=H-18,lit=night>.3,at=p=>p/880*(W-46)|0,dome=(c,a,b,r)=>{for(let y=0;y<=r;y++){const w=Math.sqrt(r*r-y*y)|0;R(c,a-w,b-y,w*2+1,1)}},
+box=(c,a,w,h)=>{R(N(c),a,g-h,w,h);R(N(mix(c,0,.2)),a+w-3,g-h,3,h)},
+win=(a,w,h)=>{for(let y=g-h+3;y<g-4;y+=5)for(let q=a+2;q<a+w-3;q+=4)R(lit&&rnd(q*7+y)>.45?'#ffd97a':N(0x6fa8d8),q,y,2,2)},
+cross=(a,b)=>{R(N(0xf2b600),a,b-6,1,7);R(N(0xf2b600),a-2,b-4,5,1)};let a=at(660);for(let y=0;y<138;y++){const w=22+Math.sin(y/138*2.5+.35)*13-(y>120?(y-120)*1.3:0)|0,q=a+17-w/2;R(N(y%5?0x2b6390:0xb5dcee),q,g-y,w,1);R(N(0x7fb8dc),q+(y/4%w),g-y,2,1);if(lit&&y%5==2&&rnd(y)>.3)R('#ffe39a',q+w*.25,g-y,w*.45,1)}R(N(0xe4f0f8),a+17,g-154,1,17);
+a=at(68);box(0xd8cbb4,a,42,22);win(a,42,18);for(const q of[1,33]){box(0xcabb9e,a+q,8,32);dome(N(0x7d8b86),a+q+4,g-32,4);cross(a+q+4,g-36)}R(N(0xd8cbb4),a+13,g-32,16,10);dome(N(0x6f8f87),a+21,g-32,10);cross(a+21,g-42);
+a=at(135);box(0x9b9387,a-5,17,6);R(N(0xbfb6a6),a,g-72,6,66);R(N(0x8f877b),a+4,g-72,2,66);R(N(0xe0352b),a+2,g-80,2,8);R(N(0xe0352b),a-1,g-77,8,2);
+a=at(158);box(0xa8785a,a+4,30,18);box(0xbd8c68,a,38,7);for(let q=8;q<32;q+=6)R(lit?'#ffd97a':N(0x4a3428),a+q,g-15,3,7);dome(N(0x8b5a44),a+19,g-18,13);
+a=at(215);box(0xd9cfbd,a,15,76);for(let y=6;y<74;y+=4)R(lit&&rnd(y)>.4?'#ffd97a':N(0x52708f),a+2,g-y,11,2);box(0xcfc5b2,a+16,30,10);dome(N(0xe4ddd0),a+31,g-10,15);
+a=at(290);box(0xf1eee4,a+6,26,20);win(a+6,26,18);dome(N(0x23915a),a+19,g-20,9);for(const q of[0,34]){box(0xf1eee4,a+q,5,48);R(N(0x23915a),a+q-1,g-38,7,2);dome(N(0x23915a),a+q+2,g-48,3)}
+a=at(345);box(0xb98a5e,a,40,13);dome(N(0xc9a06f),a+20,g-13,18);for(let q=5;q<38;q+=7)R(N(0x6e4a30),a+q,g-11,3,8);
+a=at(10);box(0x8f8a80,a-5,17,4);R(N(0xaaa397),a,g-66,7,62);R(N(0x8a8378),a+5,g-66,2,62);dome(N(0xaaa397),a+3,g-66,4);for(let y=10;y<62;y+=7)R(N(0x6f695f),a+2,g-y,3,3);
+a=at(465);for(let y=0;y<30;y++){const h=y/2|0;R(N(0xd5d9e0),a+15-h,g-y,58+h*2,1)}for(let q=0;q<9;q++){const c=a+q*10-2;for(let y=0;y<11;y++)R(N(q%2?0xf2b92c:0xffd54a),c+y/3,g-30-y+Math.abs(q-4)/2,9-y*2/3,1);R(N(0x8d93a3),c+4,g-28,2,28)}
+for(const q of[-10,96]){R(N(0x9aa3b5),a+q,g-55,2,55);R(lit?'#fff6c0':N(0xe8ecf4),a+q-3,g-59,8,4)}
+a=at(815);box(0xa8957a,a+6,34,28);for(let q=6;q<40;q+=6)R(N(0xa8957a),a+q,g-31,3,3);for(const q of[0,36]){box(0x9c896e,a+q,10,36);dome(N(0xb7a489),a+q+5,g-36,5)}for(let q=12;q<34;q+=7){R(lit?'#ffd97a':N(0x4a3a2a),a+q,g-20,3,6)}R(N(0x4a3a2a),a+20,g-9,7,9);
+}
+for(let k=0,a=3;a<W;k++){const w=16+rnd(k+9)*14|0,h=11+rnd(k+5)*16|0,base=N([0xf3e7d8,0xd8674f,0x4f7fd0,0xf0c04f,0xe9eef6,0x3fa39a][k%6]);
+R(base,a,g-h,w,h);R(mix(base,0,.18),a+w-4,g-h,4,h);R(mix(base,0,.35),a-1,g-h-2,w+2,2);
+if(i==3&&p<.5||i==2&&p>.5)R(N(0xffffff),a-1,g-h-4,w+2,2);
+if(k%3==0){R(N(0x55607a),a+4,g-h-8,7,6)}if(k%4==1)R(N(0x55607a),a+w/2,g-h-10,1,8);
+for(let y=g-h+4;y<g-6;y+=7)for(let q=a+3;q<a+w-6;q+=6)R(night>.3&&rnd(q*y)>.4?'#ffd97a':N(0x8fc4ee),q,y,3,4);
+a+=w+9+rnd(k+2)*10|0}
+for(const[fx,fl,col]of[[.2,9,0xf0d9c0],[.34,7,0xd8e4f2],[.87,10,0xf2c6a8]]){const a=W*fx|0;for(let f=0;f<fl;f++){const y=g-(f+1)*6;R(N(col),a,y,28,6);R(N(mix(col,0,.22)),a+22,y,6,6);for(let q=2;q<20;q+=7)R(night>.3&&rnd(f*7+q+fl)>.35?'#ffd97a':N(0x558ac0),a+q,y+1,4,3);R(N(0x6c7690),a+1,y+4,20,1)}R(N(0x6c7690),a-1,g-fl*6-2,30,2);R(N(0x55607a),a+5,g-fl*6-6,7,4)}
+R(N(0x8d93a3),0,g-7,W,2);for(let q=8;q<W;q+=36)R(N(0x767c8c),q,g-5,3,5);
+{const tr=(t*26)%(W+160)-80;for(let k=0;k<3;k++){const q=tr+k*22;R(N(0xf4f6fa),q,g-15,21,8);R(N(0x1f9d55),q,g-10,21,2);for(let m=2;m<18;m+=5)R(night>.3?'#ffe39a':N(0x35506f),q+m,g-13,3,3)}}
+for(let k=0;k<W/34;k++){const a=k*34+rnd(k)*16|0;if(Math.abs(a-W*.6)<60)continue;const sw=Math.round(Math.sin(t*1.3+k)),kind=k%3,c=N(mix(C(4),kind==1?0x10402a:0,kind==1?.35:rnd(k)*.1)),hi=mix(c,0xffffff,.28),lo=mix(c,0,.25),bare=i==3&&p<.5;
+R(N(0x6b452c),a,g-12,3,12);R(N(0x8a5d3b),a,g-12,1,12);
+if(bare&&kind!=1){R(N(0x6b452c),a-4,g-16,4,1);R(N(0x6b452c),a+3,g-19,5,1);R(N(0x6b452c),a+1,g-23,1,11);R('#fff',a-4,g-17,4,1);R('#fff',a+3,g-20,5,1)}
+else if(kind==1){for(let y=0;y<22;y++){const h=(22-y)/3+(y%6<2?2:0)|0;R(y%6<2?lo:c,a+1-h+(y>12?sw:0),g-8-y,h*2+1,1)}}
+else if(kind==2){disc(lo,a+1+sw,g-17,6);disc(c,a-5+sw,g-19,5);disc(c,a+7+sw,g-19,5);disc(c,a+1+sw,g-22,6);disc(hi,a-2+sw,g-24,2)}
+else{disc(lo,a+2+sw,g-15,8);disc(c,a+sw,g-18,8);disc(hi,a-3+sw,g-21,3)}
+if(!bare&&i!=2&&kind!=1)for(let m=0;m<7;m++)R(i==0?'#ffe1ec':'#ffd43b',a-6+rnd(k*9+m)*14+sw,g-25+rnd(m+k)*13,1,1);
+for(let m=0;m<5;m++)R(N(mix(C(4),0,.2)),a-8+m*4,g-2-rnd(m+k)*2,2,3)}
+x.save();x.translate(W*.6,g);x.scale(1.6,1.6);x.translate(-W*.6,-g);
+const P2=works.filter(w=>w.status=='In progress').slice(0,8),J=(P2.length?P2:[{title:'our next project',category:'Building'}]).map((w,q)=>[w.title,[34,48,56,40,46][q%5],[11,4,3,8,4][q%5],[0xf1e3cf,0xf4f6f8,0xc9ced8,0xe7c995,0xefb9a0][q%5],w.category=='Epoxy flooring']);
+let e=t,j=0;const dur=q=>J[q][2]*1.6+9;e%=J.reduce((m,_,q)=>m+dur(q),0);while(e>=dur(j)){e-=dur(j);j++}
+const[name,w,fl,col,epoxy]=J[j],tx=(W*.6|0)-w/2|0,build=fl*1.6,n=Math.min(fl,e/1.6|0),top=g-n*7;
+const msg=(e<build?'We’re raising '+name+'.':e<build+4?(epoxy?'Now the epoxy floors and roof at ':'Now we waterproof the roof at ')+name+'.':'Done! '+name+' stays dry.')+'';
+const key=name+(e<build?'a':e<build+4?'b':'c');if(key!==last2){last2=key;if(t>hold)say(msg,4)}
+for(let f=0;f<n;f++){const y=g-(f+1)*7;R(N(col),tx,y,w,7);R(N(mix(col,0,.2)),tx+w-4,y,4,7);for(let q=3;q<w-6;q+=7)R(night>.3&&rnd(f*9+q)>.4?'#ffd97a':N(0x5f9fd8),tx+q,y+2,4,4)}
+if(e<build){const p=e%1.6/1.6,bx=tx+w/2-6,x0=tx+w+10,a1=x0+(bx-x0)*Math.min(1,p*2),b1=g-fl*7-14+(top-7-(g-fl*7-14))*Math.max(0,p*2-1),cr=g-fl*7-22;
+R(N(0xf2a900),x0+5,cr,3,g-cr);R(N(0xf2a900),tx-4,cr,w+24,2);R(N(0xd9483b),x0+10,cr+2,7,5);R(N(0x333a4d),a1+6,cr,1,b1-cr);R(N(0xff7a3d),a1,b1,13,6)}
+else{R('#1678e0',tx-1,top-2,Math.min(1,(e-build)/4)*(w+2),2);
+if(j==2){for(let q=0;q<w-10;q+=14)for(let y=0;y<6;y++)R(N(0x8b93a8),tx+q,top-8+y,y*2+2,1);R(N(0xb0603f),tx+w-8,top-18,5,16)}
+if(j==1||j==2)R('#e8fbff',tx+(t*30)%w,g-2,6,1)}
+for(const q of[6,w-12]){const m=tx+q+(e<build?Math.sin(t+q)*4:0);R('#ffc21a',m,top-9,4,2);R('#c58a62',m,top-7,4,3);R('#ff7a1a',m,top-4,4,4)}
+x.restore();for(let q=W*.6-60;q<W*.6+75;q+=8){R('#ffc21a',q,g-6,7,4);R('#222',q+2,g-6,2,4);R('#667',q+1,g-2,1,3)}
+R(N(C(5)),0,g,W,12);R(N(0x4a5268),0,g+3,W,7);for(let a=0;a<W;a+=12)R(N(0xdfe4ee),a,g+6,5,1);
+for(let k=0;k<4;k++){const d=k%2?-1:1,a=((rnd(k+4)*W+d*t*(14+k*4))%(W+30)+W+30)%(W+30)-15,y=g+(k%2?3:6);R(N([0xd9483b,0xffc21a,0x1678e0,0xffffff][k]),a,y,13,3);R(N(0x2b3450),a+3,y-2,7,2);R('#111',a+1,y+3,3,2);R('#111',a+9,y+3,3,2);if(night>.3)R('#fff3b0',d>0?a+13:a-3,y+1,3,1)}
+if(i!=1)for(let k=0;k<70;k++){const a=(rnd(k)*W+Math.sin(t+k)*6+W)%W,y=(rnd(k+30)*H+t*(i==3?12:18)*(.6+rnd(k)))%H;R(i==3?'#fff':i==2?'#e8701f':'#ff8fb8',a,y,i==3?1:2,i==3?1:2)}
+else for(let k=0;k<5;k++){const a=(t*14+k*13)%(W+40)-20,y=H*.3+k%3*4,f=(t*5+k|0)%2;R(N(0x26324d),a,y+f,2,1);R(N(0x26324d),a+2,y+1,1,1);R(N(0x26324d),a+3,y+f,2,1)}
+{const q=u%1;if(p>0){const wet=Math.min(1,Math.sin(p*Math.PI)*1.8),wind=.22+Math.sin(t*.7)*.07;
+x.globalAlpha=wet*.34;R('#0a1530',0,0,W,H);x.lineCap='round';
+for(const[num,len,sp,al,wd]of[[.9,5,120,.25,.5],[.6,10,210,.45,.8],[.22,17,330,.8,1.1]]){x.globalAlpha=wet*al;x.strokeStyle='#d6ecff';x.lineWidth=wd;x.beginPath();
+for(let k=0;k<W*num;k++){const y=(rnd(k+len)*H+t*sp*(.85+rnd(k)*.3))%(g+len)-len,a=((rnd(k*3+len)*W*1.3-y*wind)%(W+20)+W+20)%(W+20)-10;x.moveTo(a,y);x.lineTo(a-len*wind,y+len)}x.stroke()}
+for(let k=0;k<70;k++){const c=t*2.6+rnd(k),f=c%1,n=Math.floor(c),a=rnd(k*7+n)*W,y=g+1+rnd(k+n*3)*10;x.globalAlpha=wet*(1-f);
+R('#eaf6ff',a-1-f*4,y,2,1);R('#eaf6ff',a+f*4,y,2,1);if(f<.5){R('#eaf6ff',a-f*5,y-Math.sin(f*6)*3,1,1);R('#eaf6ff',a+f*5,y-Math.sin(f*6)*3,1,1)}}
+const mist=x.createLinearGradient(0,g-26,0,g+12);mist.addColorStop(0,'rgba(200,225,255,0)');mist.addColorStop(1,'rgba(200,225,255,.45)');x.globalAlpha=wet;R(mist,0,g-26,W,38);x.globalAlpha=1}
+}
+{const dt=Math.max(0,Math.min(.1,t-pt));pt=t;
+let sec='';for(const id of['about','services','works','team','methods','add','contact']){const r=document.getElementById(id);if(r&&r.getBoundingClientRect){const b=r.getBoundingClientRect();if(b.top<innerHeight*.55&&b.bottom>innerHeight*.55)sec=id}}
+if(sec!==was){was=sec;if(LINES[sec]&&t>hold)say(LINES[sec],5)}
+const suit=['about','team','contact'].includes(sec),busy=t<actEnd,dx=goal-gx,dy=goalY-gy,d=Math.hypot(dx,dy),walk=!busy&&d>3;
+if(walk){const m=Math.min(d,170*dt);gx+=dx/d*m;gy+=dy/d*m;odo+=m;if(Math.abs(dx)>2)face=dx<0?-1:1}
+guide.style.transform='translateX('+gx+'px)';guide.classList.toggle('far',gx>innerWidth-260);eng.style.scale=face+' 1';job.style.opacity=t<until?1:0;
+const g2=eng.getContext('2d'),P=(c,a,b,w,h)=>{g2.fillStyle=c;g2.fillRect(a,b,w,h)},ph=walk?(odo/9|0)%4:-1,q=busy?act:'',beat=(t*6|0)%2,talk=t<until;
+const off=[4,1,-4,-1][ph]||0,bob=ph%2==1?-1:0,bow=q=='bow'?Math.round(Math.sin(Math.min(1,(actEnd-t)/1.6)*Math.PI)*6):0;
+g2.setTransform(1,0,0,1,0,0);g2.clearRect(0,0,40,62);g2.translate(4,12);
+const suitC='#1c2b55',legC=suit?'#162247':'#2b4a7a',boot=suit?'#0d0d12':'#7a4a21';
+for(const[hx,o,lift,shade]of[[9,-off,ph==3?3:0,.75],[17,off,ph==1?3:0,1]]){g2.globalAlpha=1;P(legC,hx+(o/2|0),35+bob,6,5);P(legC,hx+o,40-lift,6,5);P(boot,hx+o,44-lift,8,4);P('#000',hx+o,47-lift,8,1);if(shade<1){g2.globalAlpha=.25;P('#000',hx+o,40-lift,6,8);g2.globalAlpha=1}}
+g2.translate(0,bob+bow);
+P(suit?suitC:'#f4f7ff',8,20,16,14);if(suit){P('#fff',13,20,6,7);P('#c22f3a',15,21,2,10);P('#31467f',11,20,2,9);P('#31467f',19,20,2,9);P('#ffd23f',20,25,2,1)}else{P('#1b3a8c',15,21,2,10);P('#ff7a1a',8,21,6,13);P('#ff7a1a',18,21,6,13);P('#2b2f3a',10,20,2,14);P('#2b2f3a',20,20,2,14);P('#e9eef5',8,28,16,2)}
+P('#4a3424',8,34,16,2);P('#f2b600',15,34,2,2);
+const hy=bow/2|0;P('#8d5a3b',10,10+hy,12,10);P('#1b1b1f',10,10+hy,2,4);const eye=t%4<.15?1:2;P('#111',13,13+hy,2,eye);P('#111',18,13+hy,2,eye);P('#2a1a12',12,18+hy,8,2);P('#fff',14,17+hy,4,talk&&beat?2:1);
+const hat=q=='toss'?-Math.round(Math.abs(Math.sin((actEnd-t)*3.9))*11):0;
+if(suit){P('#1b1410',10,5+hy,12,5);P('#1b1410',9,7+hy,3,7)}else{P('#f7b500',9,2+hat,14,6);P('#ffd23f',11,hat,10,3);P('#fff1b8',15,hat,2,7);P('#d99a00',7,8+hat,18,2)}
+const sl=suit?suitC:'#f4f7ff',sk='#8d5a3b',sw=off/2|0;
+if(q=='tie'){P(sl,4,21,4,7);P(sl,6,25,9,3);P(sk,14,23+beat,4,4);for(const[a,b]of[[26,14],[2,10],[28,28]])if(beat){P('#fff',a,b,1,5);P('#fff',a-2,b+2,5,1)}}
+else{P(sl,4,21,4,9);P(sk,4+sw,30,4,3);if(suit){if(q=='case'){P('#7a4a21',0,30,11,8);P('#c99a5b',0,25,11,4);P('#fff',2,19-beat*2,7,9);P('#1678e0',3,21-beat*2,5,1)}else{P('#7a4a21',1+sw,32,9,7);P('#c99a5b',4+sw,31,3,1)}}else if(q=='plan'){P('#3f86e8',-3,23,20,13);P('#dbeaff',-1,25,16,1);P('#dbeaff',1,28,7,6);P('#dbeaff',10,28,5,3)}else{P('#3f86e8',1+sw,26,4,14);P('#dbeaff',2+sw,27,2,12)}}
+if(q=='hammer'){const up=beat;P(sl,24,21,4,5);P(sk,27,up?17:27,4,4);P('#7a4a21',29,up?9:28,2,9);P('#aab2c0',26,up?6:36,9,4);if(!up){P('#ffd23f',24,42,2,2);P('#ffd23f',35,40,2,2);P('#ff7a1a',33,44,2,2)}}
+else if(q=='hand'){P(sl,24,22,7,4);P(sk,30,22+beat*2,5,4)}
+else if(p>0){P(sl,24,21,4,6);P(sk,26,25,4,4);P('#555e70',28,-2,1,28);P('#1678e0',19,-9,19,3);P('#1678e0',23,-11,11,2);P('#1678e0',16,-6,25,3);P('#8fc6ff',23,-9,3,6)}
+else{const wave=!walk&&talk&&beat;P(sl,24,21,4,wave?5:9);P(sk,(wave?27:24)-sw,wave?19:30,4,4)}}
+}
+function loop(now){if(now-last>33){t+=Math.min(.1,(now-last)/1000);last=now;draw()}requestAnimationFrame(loop)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=28;draw()}else requestAnimationFrame(loop);})();
+addEventListener('pointermove',e=>{for(const el of document.querySelectorAll('.glass,section')){const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
+</script></body></html>

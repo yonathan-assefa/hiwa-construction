@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hiwa admin</title><link rel="icon" href="favicon.svg">
+<style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#eef3fb;color:#0d1b33;max-width:640px;margin:auto;padding:16px;overflow-wrap:anywhere}
+form,.row{background:#fff;border-radius:18px;padding:16px;margin:12px 0;display:grid;gap:10px}input,select,textarea,button{font:inherit;padding:10px;border-radius:10px;border:1px solid #ccd6ea;width:100%}
+button{background:#0066e0;color:#fff;border:0;cursor:pointer}button:disabled{opacity:.5}.del{background:#c0362c}.alt{background:#dfe8f8;color:#0d1b33}.bar{display:flex;gap:8px;flex-wrap:wrap}.bar>*{flex:1 1 90px;width:auto;text-align:center}
+#shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}#shots img,#shots video{width:100%;aspect-ratio:4/3;object-fit:cover}
+#msg{position:sticky;top:0;background:#fff3c4;border-radius:10px;padding:10px;z-index:1}#msg:empty{display:none}[hidden]{display:none!important}a{color:#0066e0}</style></head><body>
+<a href="index.html">Back to website</a><h1>Hiwa admin</h1><p id="msg" role="status"></p>
+<form id="login" hidden><input name="email" type="email" placeholder="Email" autocomplete="username" required><input name="password" type="password" placeholder="Password" autocomplete="current-password" required><button>Log in</button></form>
+<div id="panel" hidden><div class="bar"><button id="out" class="alt">Log out</button><button id="pw" class="alt">Change password</button></div>
+<form id="pwf" hidden><input name="password" type="password" placeholder="New password (at least 10 characters)" minlength="10" autocomplete="new-password" required><button>Save password</button></form>
+<form id="edit"><h2 id="h">Add a project</h2><input name="title" placeholder="Project name" required><input name="location" placeholder="Location" required>
+<select name="category"><option>Waterproofing</option><option>Epoxy flooring</option><option>Building</option></select>
+<select name="status"><option>In progress</option><option>Completed</option></select>
+<textarea name="description" rows="3" placeholder="Details (optional)"></textarea>
+<div id="shots"></div>
+<label>Add photos or videos (the first one is the cover)<input id="files" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime"></label>
+<button id="save">Save project</button><button type="reset" class="alt">Cancel / new project</button></form>
+<input id="find" type="search" placeholder="Search projects" aria-label="Search projects"><div id="rows"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),say=m=>$('msg').textContent=m,C=window.HIWA||{};
+const el=(tag,text,cls,fn)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;if(fn){e.type='button';e.onclick=fn}return e};
+if(!C.url)say('Not connected yet. Add your Supabase URL and public key to config.js (see README).');
+else if(!window.supabase)say('Could not load the login library. Check your connection and reload.');
+else{
+const db=supabase.createClient(C.url,C.key),F=$('edit'),url=p=>C.url+'/storage/v1/object/public/media/'+p;
+let all=[],id=null,media=[],dropped=[],signedIn=null;
+function shots(){$('shots').textContent='';media.forEach((p,i)=>{const d=el('div'),m=el(/\.(mp4|webm|mov)$/i.test(p)?'video':'img');m.src=url(p);d.append(m);
+if(i)d.append(el('button','Make cover','alt',()=>{media.splice(i,1);media.unshift(p);shots()}));
+d.append(el('button','Remove','del',()=>{media.splice(i,1);dropped.push(p);shots()}));$('shots').append(d)})}
+F.onreset=()=>{id=null;media=[];dropped=[];shots();$('h').textContent='Add a project'};
+function edit(p){F.reset();id=p.id;media=[...p.media];for(const k of['title','location','category','status','description'])F.elements[k].value=p[k];$('h').textContent='Editing: '+p.title;shots();F.scrollIntoView()}
+function draw(){const q=$('find').value.toLowerCase();$('rows').textContent='';all.forEach((p,i)=>{if(!(p.title+' '+p.location+' '+p.status).toLowerCase().includes(q))return;
+const r=el('div','','row'),bar=el('div','','bar');r.append(el('b',p.title),el('span',[p.location,p.category,p.status,p.media.length+' files'].join(', ')),bar);
+bar.append(el('button','Edit','',()=>edit(p)),el('button','Move up','alt',()=>move(i,-1)),el('button','Move down','alt',()=>move(i,1)),el('button','Delete','del',()=>remove(p)));$('rows').append(r)})}
+async function load(){const{data,error}=await db.from('projects').select('*').order('sort').order('created_at',{ascending:false});if(error)return say(error.message);all=data;draw()}
+async function move(i,d){const a=all[i],b=all[i+d];if(!b)return;
+for(const[p,s]of[[a,b.sort],[b,a.sort]]){const{error}=await db.from('projects').update({sort:s}).eq('id',p.id);if(error)return say(error.message)}load()}
+async function remove(p){if(!confirm('Delete "'+p.title+'" and its photos permanently?'))return;
+const{data,error}=await db.from('projects').delete().eq('id',p.id).select();if(error||!data.length)return say(error?error.message:'Not allowed for this account.');
+if(p.media.length)await db.storage.from('media').remove(p.media);if(id===p.id)F.reset();say('Deleted.');load()}
+// Shrinks photos to 1600px JPEG so the site stays fast on mobile data.
+async function shrink(file){if(!file.type.startsWith('image/'))return file;
+const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)throw Error(file.name+': this photo format is not supported here. Use JPG or PNG.');
+const k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=el('canvas');c.width=bmp.width*k;c.height=bmp.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return new File([b],'photo.jpg',{type:'image/jpeg'})}
+F.onsubmit=async ev=>{ev.preventDefault();$('save').disabled=true;say('Saving…');const added=[];
+try{const d=Object.fromEntries(new FormData(F));
+for(const raw of $('files').files){const file=await shrink(raw);if(file.size>52428800)throw Error(raw.name+' is over 50 MB.');
+const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+file.name.split('.').pop().toLowerCase(),up=await db.storage.from('media').upload(path,file);if(up.error)throw up.error;added.push(path)}
+d.media=[...media,...added];if(!id)d.sort=Math.min(1,...all.map(p=>p.sort))-1;
+const{data,error}=await(id?db.from('projects').update(d).eq('id',id):db.from('projects').insert(d)).select();
+if(error)throw error;if(!data.length)throw Error('Not allowed for this account.');
+if(dropped.length)await db.storage.from('media').remove(dropped);F.reset();say('Saved. It is live on the website.');load()}
+catch(e){if(added.length)await db.storage.from('media').remove(added);say(e.message)}
+$('save').disabled=false};
+$('find').oninput=draw;$('pw').onclick=()=>$('pwf').hidden=!$('pwf').hidden;
+$('pwf').onsubmit=async ev=>{ev.preventDefault();const{error}=await db.auth.updateUser(Object.fromEntries(new FormData(ev.target)));say(error?error.message:'Password changed.');if(!error){ev.target.reset();ev.target.hidden=true}};
+$('login').onsubmit=async ev=>{ev.preventDefault();say('Logging in…');const{error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(ev.target)));if(error)say(error.message);else ev.target.reset()};
+$('out').onclick=()=>db.auth.signOut();
+async function show(s){const uid=s?s.user.id:'';if(uid===signedIn)return;signedIn=uid;
+if(s){const{data,error}=await db.rpc('is_admin');if(error||!data){say(error?error.message:'This account is not an admin.');signedIn=null;return db.auth.signOut()}say('')}
+$('login').hidden=!!s;$('panel').hidden=!s;if(s)load()}
+db.auth.onAuthStateChange((_,s)=>setTimeout(()=>show(s)))}
+</script></body></html>
