@@ -1,1 +1,1 @@
-Put the six fixed photos here as 1.jpg to 6.jpg (1.jpg is the large one, landscape, about 1600px wide).
+Front page: 1.jpg to 6.jpg here. Project samples: projects/01.jpg to 21.jpg (numbers follow projects.json). Lower-case names.

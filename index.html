@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script>try{document.documentElement.dataset.v=new URLSearchParams(location.search).get('v')||localStorage.v||'2'}catch{document.documentElement.dataset.v='2'}</script><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hiwa Construction PLC</title><meta name="description" content="Building construction, waterproofing and epoxy flooring across Ethiopia since 2013."><link rel="icon" href="favicon.svg">
+<!doctype html><html lang="en"><head><script>const DATA=fetch('api.php').then(r=>r.ok?r.json():Promise.reject()).catch(()=>{document.documentElement.dataset.static=1;return fetch('projects.json').then(r=>r.json()).then(projects=>({projects,faces:{},logo:null}))});</script><script>try{document.documentElement.dataset.v=new URLSearchParams(location.search).get('v')||localStorage.v||'2'}catch{document.documentElement.dataset.v='2'}</script><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hiwa Construction PLC</title><meta name="description" content="Building construction, waterproofing and epoxy flooring across Ethiopia since 2013."><link rel="icon" href="favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:84px}body{font:16px/1.65 Manrope,system-ui,sans-serif;color:#10213f;background:#bfe0ff;padding-bottom:36vh;overflow-wrap:anywhere}input,select{width:100%;min-width:0}.grid>*,form>*{min-width:0}
@@ -32,6 +32,7 @@ details{border-top:1px solid #10213f1a;padding:14px 0}summary{cursor:pointer;fon
 [data-v="1"] header{text-align:center;margin-top:36px}[data-v="1"] header p{margin-inline:auto;color:var(--mute)}
 [data-v="1"] :is(.card p,summary){color:var(--mute)}[data-v="1"] :is(button,.btn){border-radius:99px;background:linear-gradient(#2a92ff,#0066e0);color:#fff}
 [data-v="1"] .filters button[aria-pressed=false]{background:#ffffffb3;color:#10213f}
+.person{display:flex;align-items:center;gap:12px}.person .face{flex:none;width:56px;height:56px;margin:0}figure{position:relative;margin-bottom:10px}figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}figcaption{position:absolute;left:8px;bottom:8px;background:#000a;color:#fff;font-size:.72rem;padding:2px 8px;border-radius:6px}[data-static] a[href="admin.html"]{display:none}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas>
 <nav><a class="brand" href="#"><span id="logo">H</span>Hiwa Construction</a><a href="#works">Projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="admin.html">Admin login</a><button id="flip"></button></nav>
@@ -50,10 +51,11 @@ const g=document.getElementById('g'),f=document.getElementById('f');let works=[]
 function list(){g.textContent='';const all=works.filter(w=>cur=='All'||w.category==cur||w.status==cur);if(!all.length)g.textContent=note||'No projects here yet.';
 for(const w of more?all:all.slice(0,6)){const d=document.createElement('article');d.className='card'+(w.status=='In progress'?' on':'');
 if(w.media.length){const box=document.createElement('div');box.className='shots';for(const p of w.media){const v=/\.(mp4|webm|mov)$/.test(p),m=document.createElement(v?'video':'img');v?m.controls=m.playsInline=true:(m.alt=w.title,m.loading='lazy');m.src='uploads/'+p;box.append(m)}d.append(box)}
+if(!w.media.length&&w.demo){const box=document.createElement('figure'),m=new Image(),c=document.createElement('figcaption');m.alt='Sample photo';m.loading='lazy';m.onerror=()=>box.remove();m.src=w.demo;c.textContent='Sample photo';box.append(m,c);d.append(box)}
 for(const[t,x]of[['h3',w.title],['p',w.location+', '+w.category],['p',w.description],['small',w.status]]){if(!x)continue;const e=document.createElement(t);e.textContent=x;d.append(e)}g.append(d)}
 if(!more&&all.length>6){const b=document.createElement('button');b.textContent='Show all '+all.length+' projects';b.onclick=()=>{more=true;list()};g.append(b)}}
 for(const n of['All','Waterproofing','Epoxy flooring','Building','In progress','Completed']){const b=document.createElement('button');b.textContent=n;b.ariaPressed=n==cur;b.onclick=()=>{cur=n;more=false;[...f.children].forEach(c=>c.ariaPressed=c==b);list()};f.append(b)}list();
-fetch('api.php').then(r=>r.json()).then(r=>{works=r.projects;note='';list();if(r.logo){const i=new Image();i.alt='';i.src='uploads/'+r.logo;document.getElementById('logo').replaceChildren(i)}}).catch(()=>{note='Projects couldn’t load. Please reload the page.';list()});
+DATA.then(r=>{works=r.projects;note='';list();if(r.logo){const i=new Image();i.alt='';i.src='uploads/'+r.logo;document.getElementById('logo').replaceChildren(i)}}).catch(()=>{note='Projects couldn’t load. Please reload the page.';list()});
 (()=>{const cv=document.getElementById('c'),x=cv.getContext('2d'),sb=document.getElementById('season');
 const job=document.getElementById('job');let W,H,t=0,last=0;const size=()=>{const z=Math.max(1.5,Math.min(3,innerWidth/400));W=cv.width=Math.ceil(innerWidth/z);H=cv.height=Math.ceil(innerHeight/z)};size();addEventListener('resize',()=>{size();go(goal);gx=goal;draw()});
 const L=20,S=[['Spring',0x7fbcff,0xffe0ec,0x9fd3a8,0xff9fc0,0x78c272],['Summer',0x2f8fff,0xc4ebff,0x5cb882,0x249a52,0x55aa52],['Autumn',0x6f98d4,0xffd3a0,0xc49a62,0xe8701f,0xa68a4c],['Winter',0x8fa6c9,0xe6edf8,0xc3d3ea,0xdfe9f7,0xeef4fc]];
@@ -172,10 +174,10 @@ const flip=document.getElementById('flip'),root=document.documentElement,label=(
 flip.onclick=()=>{root.dataset.v=root.dataset.v=='1'?'2':'1';try{localStorage.v=root.dataset.v}catch{}history.replaceState(null,'',location.pathname+location.hash);label()};
 // Placeholder pixel faces, replaced by real photos uploaded in the admin page.
 const people=[...document.querySelectorAll('#about .grid:not(.stats) .card')].filter(c=>c.querySelector('b')&&c.closest('details').textContent.includes('Experienced'));
-const faces=people.map((card,i)=>{const c=document.createElement('canvas');c.className='face';c.width=c.height=16;c.style.animationDelay=-i*.4+'s';c.setAttribute('aria-hidden','true');card.prepend(c);return c});
+const faces=people.map((card,i)=>{const c=document.createElement('canvas');c.className='face';c.width=c.height=16;c.style.animationDelay=-i*.4+'s';c.setAttribute('aria-hidden','true');const t=document.createElement('div');t.append(...card.childNodes);card.append(c,t);card.classList.add('person');return c});
 function paint(c,i,blink){const x=c.getContext('2d'),r=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},skin=['#8d5a3b','#a66d47','#74462c','#b98058'][i%4];x.clearRect(0,0,16,16);
 r(['#2f6fdb','#e5772e','#2f9e6b','#7a58c1','#c0392b'][i%5],3,13,10,3);r(skin,4,5,8,8);r('#1c1210',3,5,1,3+i%3*2);r('#1c1210',12,5,1,3+i%3*2);
 r(i%2?'#f7b500':'#fff',4,2,8,3);r(i%2?'#d99a00':'#cfd8e8',3,5,10,1);r('#111',6,blink?8:7,1,blink?1:2);r('#111',9,blink?8:7,1,blink?1:2);r('#4a1f18',6,11,4,1);if(i%3==1)r('#1c1210',5,12,6,1)}
 faces.forEach((c,i)=>{paint(c,i);setInterval(()=>{paint(c,i,1);setTimeout(()=>paint(c,i),140)},2600+i*370)});
-fetch('api.php').then(r=>r.json()).then(r=>people.forEach((card,i)=>{const f=r.faces[card.querySelector('b').textContent];if(!f)return;const m=new Image();m.className='face';m.alt='';m.src='uploads/'+f;faces[i].replaceWith(m)})).catch(()=>{});
+DATA.then(r=>people.forEach((card,i)=>{const f=r.faces[card.querySelector('b').textContent];if(!f)return;const m=new Image();m.className='face';m.alt='';m.src='uploads/'+f;faces[i].replaceWith(m)})).catch(()=>{});
 </script></body></html>
