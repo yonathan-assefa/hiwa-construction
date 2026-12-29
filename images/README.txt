@@ -1,1 +1,2 @@
-Front page: 1.jpg to 6.jpg here. Project samples: projects/01.jpg to 21.jpg (numbers follow projects.json). Lower-case names.
+Front page: 1 to 6 here. Project photos: projects/01 to 21. Survey photos: ../archive/1, 2, 3...
+Any of jpg, jpeg, png, webp, gif, avif works. Keep one file per number.
