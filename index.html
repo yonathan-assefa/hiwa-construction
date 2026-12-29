@@ -60,11 +60,12 @@ html[data-v] #contact#contact button{background:#f6c453;color:#0b1a36;font-weigh
 #logo{background:#fff!important;border:1px solid #10213f14}#flip{width:38px;height:38px;padding:0!important;border-radius:50%!important;font-size:1.1rem}
 @media(max-width:900px),(max-height:500px){.brand{width:auto!important;flex:1}nav>#flip{order:1}nav>a:not(.brand){order:2}nav::after{content:"";order:1;flex-basis:100%}}
 #founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,52px);align-items:center;background:#0b1833;color:#eef2fb}
-.portrait{border:1px solid #d9a45b;border-radius:200px 200px 20px 20px;padding:10px}.portrait img{display:block;width:100%;height:auto;border-radius:190px 190px 12px 12px}
+.portrait{align-self:center;position:relative;margin:0 0 calc(-1*clamp(20px,5vw,52px)) calc(-1*clamp(10px,3vw,36px))}.portrait::before{content:"";position:absolute;inset:0 -8% 12%;background:radial-gradient(closest-side,#8fc4ff66,#e5b36a26 60%,transparent)}
+.portrait img{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 68%,transparent 98%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 68%,transparent 98%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
 #founder .eyebrow{color:#e5b36a;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;font-weight:800}#founder h2{font:italic 700 clamp(2.2rem,5vw,3.6rem)/1.1 'Playfair Display',Georgia,serif;margin:8px 0}#founder h2 span{color:#e5b36a}
 #founder .role{font-weight:600;padding-bottom:16px;border-bottom:1px solid #d9a45b66;margin-bottom:16px}#founder p+p{margin-top:12px}#founder .big{font-size:1.25rem;font-weight:600;line-height:1.5}
 .line{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.line li{border-top:2px solid #d9a45b;padding-top:8px;font-size:.82rem}.line b{display:block;font-size:1.5rem;color:#e5b36a}
-@media(max-width:700px){#founder{grid-template-columns:1fr}.portrait{max-width:300px;margin:auto}}
+@media(max-width:700px){#founder{grid-template-columns:1fr}.portrait{max-width:420px;margin:0 auto -40px}}
 .bars{display:flex;gap:clamp(8px,3vw,32px);align-items:flex-end;margin:16px 0}.bars div{flex:1;text-align:center}.bars i{display:block;border-radius:10px 10px 2px 2px;background:linear-gradient(#d9a45b,#a8692a)}.bars div:last-child i{background:linear-gradient(#1f7ae0,#12346b)}.bars b,.bars small{display:block}
 blockquote{font:italic 700 1.25rem/1.45 'Playfair Display',Georgia,serif;margin-bottom:10px}
 #shotsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:16px 0}#shotsgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in}
@@ -82,11 +83,29 @@ html[data-v="1"] :is(#flip,.filters button[aria-pressed=false]){background:#1d1d
 html[data-v="1"] #contact#contact button{background:#0071e3;color:#fff}
 html[data-v="1"] body.night :is(nav,header,#job,section:not(#founder):not(#contact)){background:#141c30b8;border-color:#ffffff24;color:#f5f7fb}
 html[data-v="1"] body.night :is(.card p,header p,summary,blockquote){color:#dbe2f2}html[data-v="1"] body.night :is(nav a,.brand,#flip,.filters button[aria-pressed=false]){color:#f5f7fb}
+
+.bars i{transform-origin:bottom;transition:transform 1.5s cubic-bezier(.2,.8,.2,1)}.bars.wait i{transform:scaleY(0)}.bars b{font-variant-numeric:tabular-nums}
+/* Lavish glass: layered depth, lit rims, gold details */
+html[data-v="1"] :is(header,section,footer){position:relative}
+html[data-v="1"] :is(nav,header,#job,section:not(#founder):not(#contact)){background:linear-gradient(158deg,#ffffffd9,#ffffff85 42%,#eaf3ff99 70%,#ffffffc7);backdrop-filter:blur(38px) saturate(2.1);-webkit-backdrop-filter:blur(38px) saturate(2.1);border-color:#ffffff66;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #ffffff80,0 2px 6px #0a1e400f,0 22px 48px -18px #0a1e4040,0 50px 100px -40px #0a1e4066}
+html[data-v="1"] :is(#founder,#contact#contact,footer){background:linear-gradient(155deg,#1b3a73d1,#081022c7 52%,#1d3f7ac9);backdrop-filter:blur(34px) saturate(1.9);-webkit-backdrop-filter:blur(34px) saturate(1.9);box-shadow:inset 0 1px 0 #ffffff40,0 40px 90px -30px #050c1fb3}
+html[data-v="1"] :is(nav,header,section,footer)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(140deg,#fff,#ffffff1a 28%,#ffffff0d 62%,#f3cd8ee6 88%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html[data-v="1"] :is(#services .grid>div,#letters figure,#works article,#about .person,.line li,#about details){background:linear-gradient(150deg,#ffffffb8,#ffffff4d);border:1px solid #ffffffd9;border-radius:22px;padding:18px;box-shadow:inset 0 1px 0 #fff,0 12px 28px -16px #0a1e4059;transition:transform .35s,box-shadow .35s}
+html[data-v="1"] :is(#services .grid>div,#letters figure,#works article):hover{transform:translateY(-5px);box-shadow:inset 0 1px 0 #fff,0 26px 44px -20px #0a1e4073}
+html[data-v="1"] #about details{margin-top:10px}html[data-v="1"] #founder .line li{background:linear-gradient(150deg,#ffffff24,#ffffff08);border-color:#ffffff38;box-shadow:inset 0 1px 0 #ffffff40;padding:12px;border-radius:16px}
+html[data-v="1"] section:not(#founder):not(#contact)>h2::after{content:"";display:block;width:52px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,#b9802f,#f6d28f,#b9802f)}
+html[data-v="1"] header>h2::after{margin-inline:auto}
+html[data-v="1"] #letters blockquote::before{content:"";display:block;width:34px;height:3px;margin-bottom:12px;background:#c4913f}
+html[data-v="1"] #shotsgrid img{border:3px solid #ffffffd9;box-shadow:0 10px 24px -12px #0a1e4073;transition:transform .35s}html[data-v="1"] #shotsgrid img:hover{transform:scale(1.04)}
+html[data-v="1"] .lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(108deg,transparent 42%,#ffffff66 50%,transparent 58%) 130% 0/260% 100% no-repeat;animation:lit 1.8s ease forwards}@keyframes lit{to{background-position:-60% 0}}
+html[data-v="1"] body.night :is(nav,header,#job,section:not(#founder):not(#contact)){background:linear-gradient(158deg,#2a3a62d1,#101830b8 50%,#22335ac7)}
+html[data-v="1"] body.night :is(#services .grid>div,#letters figure,#works article,#about .person,#about details){background:linear-gradient(150deg,#ffffff1f,#ffffff08);border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffffff26}
+@media(prefers-reduced-motion:reduce){.lit::after{animation:none!important;display:none}}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas>
 <nav><a class="brand" href="#"><span id="logo"><img src="brand/mark.png" alt=""></span>Hiwa Construction</a><a href="#founder">Founder</a><a href="#works">Projects</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><button id="flip"></button></nav>
 <header><h1>We build it.<br>We keep the water out.</h1><p>Building construction, waterproofing and epoxy flooring across Ethiopia, since 2013.</p><a class="btn" href="#works">See our projects</a></header>
-<section id="founder"><div class="portrait"><img src="brand/founder.jpg" width="720" height="1078" alt="Eng. Mengistu Tegegne, founder of Hiwa Construction PLC"></div><div>
+<section id="founder"><div class="portrait"><img src="brand/founder.webp" width="720" height="1049" alt="Eng. Mengistu Tegegne, founder of Hiwa Construction PLC"></div><div>
 <p class="eyebrow">The founder</p><h2>Eng. Mengistu <span>Tegegne</span></h2><p class="role">Founder &amp; General Manager, Hiwa Construction PLC</p>
 <p class="big">Every Hiwa project traces back to one engineer’s decision to build under his own name.</p>
 <p>In 2013 G.C. Eng. Mengistu Tegegne established Mengistu Tegegne General Contractor and set to work on waterproofing, the kind of work that is judged by what never happens: no leaks, no damp, no return visits.</p>
@@ -212,7 +231,9 @@ const walk=(a,b,sp,off)=>{const q=(t*sp+off)%2,d=q<1?1:-1;return[a+(b-a)*(q<1?q:
 if(stage==0){const q=ease(e/2);R(N(0x6b4a32),tx,g-1,w*q,2);man(tx+3,g,'hammer',1,1);man(tx+w-8,g,'hammer',-1,2);for(let k=0;k<5;k++){const v=(t*2+rnd(k))%1;R(N(0x8a6a48),tx+w/2+v*12-6+k*2,g-Math.sin(v*3.14)*9,1,1)}}
 else if(stage==1){if(n>0){man(tx+3,top,'hammer',1,0);man(tx+w-8,top,cp>.7?'idle':'hammer',-1,1)}man(sx-14,g,'idle',1);if(n>2)man(tx-7,g-7-((t*5)%((n-1)*7)),'walk',1,3)}
 else if(stage==2){const ex=tx+1+(w-6)*f2;if(epoxy){R('#8fe3ff',tx,g-1,(w)*f2,2);man(ex,g,'walk',1);R(N(0x333a4d),ex+4,g-4,4,1);R(N(0x333a4d),ex+7,g-4,1,4)}else{R('#1678e0',tx-1,top-2,(w+2)*f2,2);man(ex,top-2,'walk',1);R('#222',ex+5,top-4,3,2);R((t*12|0)%2?'#ff7a1a':'#ffe27a',ex+8,top-4,3,2)}man(tx+w+4,g,'idle',-1)}
-else{R('#1678e0',tx-1,top-2,w+2,2);const rise=ease((e0-build-4)/1.2),fy=top-2-20*rise;R(N(0x555e70),tx+w/2,fy,1,top-fy);const logo=window.hiwaFlag;for(let q=0;q<22;q++){const a=tx+w/2+1+q,dy=fy-4+Math.round(Math.sin(t*6-q*.3)*q/14);R('#ffffff',a,dy,1,18);R('#10213f',a,dy,1,1);R('#c4823a',a,dy+17,1,1);if(logo)x.drawImage(logo,q*logo.width/22,0,logo.width/22,logo.height,a|0,(dy|0)+1,1,16)}
+else{R('#1678e0',tx-1,top-2,w+2,2);const rise=ease((e0-build-4)/1.2),fy=top-2-34*rise;R(N(0x555e70),tx+w/2,fy,1,top-fy);const logo=window.hiwaFlag,FW=34,FH=24,lh=20,lw=logo?Math.min(FW-6,lh*logo.width/logo.height):0,lx=(FW-lw)/2|0;
+for(let q=0;q<FW;q++){const a=tx+w/2+1+q,dy=(fy-10+Math.round(Math.sin(t*5-q*.22)*q/18))|0;R('#12468f',a,dy,1,FH);R('#0d3570',a,dy+FH-6,1,6);R('#f6c453',a,dy,1,1);R('#f6c453',a,dy+FH-1,1,1);
+if(logo&&q>=lx&&q<lx+lw)x.drawImage(logo,(q-lx)*logo.width/lw,0,logo.width/lw,logo.height,a|0,dy+2,1,lh)}
 man(tx+3,top-2,'cheer',1,0);man(tx+w-8,top-2,'cheer',-1,2);man(tx-12,g,'cheer',1,4);man(tx+w+8,g,'cheer',-1,1);
 const c=Math.max(0,e0-build-4);for(let k=0;k<40;k++){const a=rnd(k)*6.28,v=12+rnd(k+9)*22;R(['#ff4a6a','#ffd21a','#3cc8ff','#7be06a'][k%4],tx+w/2+Math.cos(a)*v*Math.min(1,c),top-14+Math.sin(a)*v*Math.min(1,c)*.6+c*c*4,2,2)}}
 x.restore();for(let q=W*.6-60;q<W*.6+75;q+=8){R('#ffc21a',q,g-2,7,2);R('#222',q+2,g-2,2,2)}
@@ -267,8 +288,13 @@ r(i%2?'#f7b500':'#fff',4,2,8,3);r(i%2?'#d99a00':'#cfd8e8',3,5,10,1);r('#111',6,b
 faces.forEach((c,i)=>{paint(c,i);setInterval(()=>{paint(c,i,1);setTimeout(()=>paint(c,i),140)},2600+i*370)});
 DATA.then(r=>people.forEach((card,i)=>{const f=r.faces[card.querySelector('b').textContent];if(!f)return;const m=new Image();m.className='face';m.alt='';m.src='uploads/'+f;faces[i].replaceWith(m)})).catch(()=>{});
 </script><script>addEventListener('pointermove',e=>{for(const el of document.querySelectorAll('header,section,nav')){const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true})</script>
-<script>{const i=new Image();i.onload=()=>window.hiwaFlag=i;i.src='brand/favicon.png'}</script>
+<script>{const i=new Image();i.onload=()=>window.hiwaFlag=i;i.src='brand/flag.png'}</script>
 <script>addEventListener('load',()=>{const sec=document.getElementById('archive'),grid=document.getElementById('shotsgrid'),btn=document.getElementById('moreshots'),dlg=document.getElementById('viewer');let n=1;
-function batch(left){if(!left)return;const i=new Image();i.alt='Site photo '+n;i.decoding='async';i.onload=()=>{sec.hidden=false;i.tabIndex=0;i.onclick=()=>{dlg.querySelector('img').src=i.src;dlg.showModal()};i.onkeydown=e=>{if(e.key=='Enter')i.click()};grid.append(i);n++;batch(left-1)};i.onerror=()=>btn.hidden=true;i.src='archive/'+n+'.jpg'}
+function batch(left){if(!left)return;const i=new Image();i.alt='Site photo '+n;i.decoding='async';i.onload=()=>{sec.hidden=false;i.tabIndex=0;i.onclick=()=>{dlg.querySelector('img').src=i.src;dlg.showModal()};i.onkeydown=e=>{if(e.key=='Enter')i.click()};grid.append(i);n++;batch(left-1)};const ext=['jpeg','jpg','JPG','JPEG','png'];let k=0;i.onerror=()=>{++k<ext.length?i.src='archive/'+n+'.'+ext[k]:btn.hidden=true};i.src='archive/'+n+'.'+ext[0]}
 btn.onclick=()=>batch(12);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();batch(8)}},{rootMargin:'600px'}).observe(document.getElementById('letters'))})</script>
+<script>(()=>{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,once=(els,fn,o)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);fn(e.target)}}),o);els.forEach(e=>io.observe(e))};
+once(document.querySelectorAll('header,section'),el=>el.classList.add('lit'),{rootMargin:'0px 0px -25% 0px'});
+const bars=document.querySelector('.bars');if(!bars||still)return;const nums=[...bars.querySelectorAll('b')],goal=nums.map(n=>parseFloat(n.textContent));bars.classList.add('wait');nums.forEach(n=>n.textContent='0.0M');
+[...bars.querySelectorAll('i')].forEach((b,i)=>b.style.transitionDelay=i*.25+'s');
+once([bars],()=>{bars.classList.remove('wait');const t0=performance.now();const step=now=>{let more=false;nums.forEach((n,i)=>{const p=Math.max(0,Math.min(1,(now-t0-i*250)/1500));if(p<1)more=true;n.textContent=(goal[i]*(1-Math.pow(1-p,3))).toFixed(1)+'M'});if(more)requestAnimationFrame(step)};requestAnimationFrame(step)},{threshold:.6})})()</script>
 </body></html>
