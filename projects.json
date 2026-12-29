@@ -1,30 +1,120 @@
 [
  {
-  "title": "Gofa apartment block 17-05B (first contract)",
-  "location": "Addis Ababa",
+  "title": "Afar Education Bureau head office maintenance",
+  "location": "Afar",
   "category": "Building",
-  "status": "In progress",
-  "description": "",
+  "status": "Completed",
+  "description": "Contract value: ETB 32.88M",
   "media": [],
-  "demo": "images/projects/01.jpg"
+  "demo": "images/projects/13.jpg"
  },
  {
-  "title": "Gofa apartment block 17-05B (second contract)",
-  "location": "Addis Ababa",
-  "category": "Building",
-  "status": "In progress",
-  "description": "",
+  "title": "Ana Sora Woreda administration",
+  "location": "Guji, Oromia",
+  "category": "Waterproofing",
+  "status": "Completed",
+  "description": "Contract value: ETB 29.20M",
   "media": [],
-  "demo": "images/projects/02.jpg"
+  "demo": "images/projects/14.jpg"
+ },
+ {
+  "title": "Gofa Camp apartments",
+  "location": "Addis Ababa",
+  "category": "Waterproofing",
+  "status": "In progress",
+  "description": "Contract value: ETB 22.57M",
+  "media": [],
+  "demo": "images/projects/10.jpg"
+ },
+ {
+  "title": "Epoxy flooring for Ethiopian Construction Works Corporation",
+  "location": "Addis Ababa",
+  "category": "Epoxy flooring",
+  "status": "In progress",
+  "description": "Contract value: ETB 21.55M",
+  "media": [],
+  "demo": "images/projects/11.jpg"
+ },
+ {
+  "title": "Federal Police and Rapid Force apartments",
+  "location": "Dire Dawa",
+  "category": "Waterproofing",
+  "status": "Completed",
+  "description": "Contract value: ETB 16.69M",
+  "media": [],
+  "demo": "images/projects/12.jpg"
+ },
+ {
+  "title": "Shinile Health Center",
+  "location": "Somali Region",
+  "category": "Epoxy flooring",
+  "status": "Completed",
+  "description": "Contract value: ETB 10.53M",
+  "media": [],
+  "demo": "images/projects/15.jpg"
+ },
+ {
+  "title": "Social Security Administration building",
+  "location": "Hawassa",
+  "category": "Epoxy flooring",
+  "status": "In progress",
+  "description": "Contract value: ETB 8.89M",
+  "media": [],
+  "demo": "images/projects/17.jpg"
+ },
+ {
+  "title": "Pharmaceutical factory floors",
+  "location": "Debre Birhan",
+  "category": "Epoxy flooring",
+  "status": "Completed",
+  "description": "Contract value: ETB 7.55M",
+  "media": [],
+  "demo": "images/projects/16.jpg"
+ },
+ {
+  "title": "Social Security Administration building",
+  "location": "Bahir Dar",
+  "category": "Epoxy flooring",
+  "status": "In progress",
+  "description": "Contract value: ETB 6.47M",
+  "media": [],
+  "demo": "images/projects/18.jpg"
  },
  {
   "title": "Dire Dawa apartment and East Command building",
   "location": "Dire Dawa",
   "category": "Waterproofing",
   "status": "Completed",
-  "description": "",
+  "description": "Contract value: ETB 4.13M",
   "media": [],
   "demo": "images/projects/03.jpg"
+ },
+ {
+  "title": "Janmeda peacekeeping G+3 building",
+  "location": "Addis Ababa",
+  "category": "Building",
+  "status": "In progress",
+  "description": "Contract value: ETB 3.89M",
+  "media": [],
+  "demo": "images/projects/19.jpg"
+ },
+ {
+  "title": "Gofa apartment block 17-05B (second contract)",
+  "location": "Addis Ababa",
+  "category": "Building",
+  "status": "In progress",
+  "description": "Contract value: ETB 2.24M",
+  "media": [],
+  "demo": "images/projects/02.jpg"
+ },
+ {
+  "title": "Gofa apartment block 17-05B (first contract)",
+  "location": "Addis Ababa",
+  "category": "Building",
+  "status": "In progress",
+  "description": "Contract value: ETB 0.84M",
+  "media": [],
+  "demo": "images/projects/01.jpg"
  },
  {
   "title": "Megenagna 40/60 housing, 2B+G+13",
@@ -79,96 +169,6 @@
   "description": "",
   "media": [],
   "demo": "images/projects/09.jpg"
- },
- {
-  "title": "Gofa Camp apartments",
-  "location": "Addis Ababa",
-  "category": "Waterproofing",
-  "status": "In progress",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/10.jpg"
- },
- {
-  "title": "Epoxy flooring for Ethiopian Construction Works Corporation",
-  "location": "Addis Ababa",
-  "category": "Epoxy flooring",
-  "status": "In progress",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/11.jpg"
- },
- {
-  "title": "Federal Police and Rapid Force apartments",
-  "location": "Dire Dawa",
-  "category": "Waterproofing",
-  "status": "Completed",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/12.jpg"
- },
- {
-  "title": "Afar Education Bureau head office maintenance",
-  "location": "Afar",
-  "category": "Building",
-  "status": "Completed",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/13.jpg"
- },
- {
-  "title": "Ana Sora Woreda administration",
-  "location": "Guji, Oromia",
-  "category": "Waterproofing",
-  "status": "Completed",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/14.jpg"
- },
- {
-  "title": "Shinile Health Center",
-  "location": "Somali Region",
-  "category": "Epoxy flooring",
-  "status": "Completed",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/15.jpg"
- },
- {
-  "title": "Pharmaceutical factory floors",
-  "location": "Debre Birhan",
-  "category": "Epoxy flooring",
-  "status": "Completed",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/16.jpg"
- },
- {
-  "title": "Social Security Administration building",
-  "location": "Hawassa",
-  "category": "Epoxy flooring",
-  "status": "In progress",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/17.jpg"
- },
- {
-  "title": "Social Security Administration building",
-  "location": "Bahir Dar",
-  "category": "Epoxy flooring",
-  "status": "In progress",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/18.jpg"
- },
- {
-  "title": "Janmeda peacekeeping G+3 building",
-  "location": "Addis Ababa",
-  "category": "Building",
-  "status": "In progress",
-  "description": "",
-  "media": [],
-  "demo": "images/projects/19.jpg"
  },
  {
   "title": "Bole Ayat 40/60 housing, 2B+G+10",
